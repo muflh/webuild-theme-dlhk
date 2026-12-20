@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "webuild-theme": {
+      "commit": "80ea92bff320d756866b1396e58f71d8a86f306f",
+      "computedHash": "3b9a6f81d5e46379ee6c29d178a798fccb0e537fd793a399588626c520dcfe45",
+      "skillPath": "skills/webuild-theme/SKILL.md",
+      "source": "adilasomaaa/webuild-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
