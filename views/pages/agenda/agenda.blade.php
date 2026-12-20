@@ -2,7 +2,7 @@
     Daftar agenda (/f/agenda).
     Variabel: $agendas (paginator), $selectedMonth, $selectedYear, $search, $pageSettings (title, subtitle), $websiteName.
 --}}
-@extends('themes.starter.layouts.public')
+@extends('themes.dlhk.layouts.public')
 
 @php
     $agendaPageTitle = $pageSettings['title'] ?? 'Agenda Kegiatan';
@@ -12,7 +12,7 @@
 @endphp
 
 @section('content')
-    @include('themes.starter.components.page-header', ['title' => $agendaPageTitle, 'subtitle' => $agendaPageSubtitle, 'breadcrumbs' => [['label' => $agendaPageTitle]]])
+    @include('themes.dlhk.components.page-header', ['title' => $agendaPageTitle, 'subtitle' => $agendaPageSubtitle, 'breadcrumbs' => [['label' => $agendaPageTitle]]])
 
     <div class="container-page py-10">
         <form method="GET" class="card mb-8 grid gap-3 p-4 sm:grid-cols-4">
@@ -28,20 +28,20 @@
                         <option value="{{ $yearNumber }}" @selected($yearNumber === $agendaYear)>{{ $yearNumber }}</option>
                     @endforeach
                 </select>
-                <button type="submit" class="btn btn-primary">@include('themes.starter.components.icon', ['name' => 'search', 'class' => 'size-4'])<span class="sr-only">Terapkan</span></button>
+                <button type="submit" class="btn btn-primary">@include('themes.dlhk.components.icon', ['name' => 'search', 'class' => 'size-4'])<span class="sr-only">Terapkan</span></button>
             </div>
         </form>
 
         @if(count($agendas ?? []) === 0)
-            @include('themes.starter.components.empty-state', ['emptyMessage' => 'Tidak ada agenda pada periode ini.', 'emptyIcon' => 'calendar'])
+            @include('themes.dlhk.components.empty-state', ['emptyMessage' => 'Tidak ada agenda pada periode ini.', 'emptyIcon' => 'calendar'])
         @else
             <div class="grid gap-4 md:grid-cols-2">
                 @foreach($agendas as $agendaItem)
-                    @include('themes.starter.components.agenda-item', ['agenda' => $agendaItem])
+                    @include('themes.dlhk.components.agenda-item', ['agenda' => $agendaItem])
                 @endforeach
             </div>
             @if(method_exists($agendas, 'links'))
-                {{ $agendas->links('themes.starter.components.pagination') }}
+                {{ $agendas->links('themes.dlhk.components.pagination') }}
             @endif
         @endif
     </div>

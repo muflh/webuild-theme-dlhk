@@ -2,14 +2,14 @@
     Peta interaktif (Leaflet). Variabel: $map (title, description, center_lat, center_lng, zoom_level, layers).
     Contoh ini hanya menampilkan peta dasar; tambahkan layer WMS/GeoJSON sesuai $map->layers.
 --}}
-@extends('themes.starter.layouts.public')
+@extends('themes.dlhk.layouts.public')
 
 @push('head')
     @vite('resources/js/vendor/leaflet.ts')
 @endpush
 
 @section('content')
-    @include('themes.starter.components.page-header', [
+    @include('themes.dlhk.components.page-header', [
         'title' => data_get($map, 'title', 'Peta'),
         'subtitle' => data_get($map, 'description'),
         'breadcrumbs' => [['label' => 'Peta', 'url' => route('public.geo-maps.index')], ['label' => data_get($map, 'title', 'Peta')]],
@@ -22,7 +22,7 @@
             <h2 class="mb-3 font-semibold text-slate-900">Layer</h2>
             <ul class="space-y-2 text-sm">
                 @forelse(data_get($map, 'layers') ?? [] as $mapLayer)
-                    <li class="flex items-center gap-2">@include('themes.starter.components.icon', ['name' => 'layers', 'class' => 'size-4 text-primary']) {{ data_get($mapLayer, 'name') ?? data_get($mapLayer, 'title') ?? data_get($mapLayer, 'wms_layer_name') }}</li>
+                    <li class="flex items-center gap-2">@include('themes.dlhk.components.icon', ['name' => 'layers', 'class' => 'size-4 text-primary']) {{ data_get($mapLayer, 'name') ?? data_get($mapLayer, 'title') ?? data_get($mapLayer, 'wms_layer_name') }}</li>
                 @empty
                     <li class="text-slate-500">Tidak ada layer tambahan.</li>
                 @endforelse

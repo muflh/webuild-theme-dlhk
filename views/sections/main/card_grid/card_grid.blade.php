@@ -22,7 +22,7 @@
 @endphp
 <section class="section section-muted" data-section-type="card_grid" id="layanan">
     <div class="container-page">
-        @include('themes.starter.components.section-heading', [
+        @include('themes.dlhk.components.section-heading', [
             'title' => $config['title'] ?? 'Layanan Kami',
             'subtitle' => $config['subtitle'] ?? 'Akses cepat ke layanan publik yang tersedia.',
             'headingAlign' => 'center',
@@ -35,7 +35,7 @@
                 @endphp
                 <{{ $gridCardTag }} @if($gridCardUrl) href="{{ $gridCardUrl }}" @if(data_get($gridCard, 'open_in_new_tab')) target="_blank" rel="noopener" @endif @endif class="card card-hover group flex flex-col p-6">
                     <span class="mb-4 flex size-12 items-center justify-center rounded-xl bg-primary/10 text-primary transition group-hover:bg-primary group-hover:text-white">
-                        @include('themes.starter.components.icon', ['name' => data_get($gridCard, 'icon') ?: 'grid', 'class' => 'size-6'])
+                        @include('themes.dlhk.components.icon', ['name' => data_get($gridCard, 'icon') ?: 'grid', 'class' => 'size-6'])
                     </span>
                     <h3 class="font-semibold text-slate-900">{{ data_get($gridCard, 'label') ?? data_get($gridCard, 'title') }}</h3>
                     @if(data_get($gridCard, 'description'))
@@ -44,7 +44,7 @@
                     @if($gridCardUrl)
                         <span class="mt-auto inline-flex items-center gap-1 pt-4 text-sm font-medium text-primary">
                             {{ data_get($gridCard, 'action_label') ?: 'Selengkapnya' }}
-                            @include('themes.starter.components.icon', ['name' => 'arrow-right', 'class' => 'size-4 transition group-hover:translate-x-0.5'])
+                            @include('themes.dlhk.components.icon', ['name' => 'arrow-right', 'class' => 'size-4 transition group-hover:translate-x-0.5'])
                         </span>
                     @endif
                 </{{ $gridCardTag }}>

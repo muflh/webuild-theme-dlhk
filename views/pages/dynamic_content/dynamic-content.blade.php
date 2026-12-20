@@ -2,14 +2,14 @@
     Indeks konten dinamis / katalog (/f/catalog).
     Variabel: $contents (paginator), $categories, $selectedCategory, $search, $pageSettings, $layoutVariant.
 --}}
-@extends('themes.starter.layouts.public')
+@extends('themes.dlhk.layouts.public')
 
 @php
     $catalogTitle = data_get($selectedCategory ?? null, 'name') ?? ($pageSettings['title'] ?? 'Katalog Informasi');
 @endphp
 
 @section('content')
-    @include('themes.starter.components.page-header', [
+    @include('themes.dlhk.components.page-header', [
         'title' => $catalogTitle,
         'subtitle' => data_get($selectedCategory ?? null, 'description') ?? ($pageSettings['subtitle'] ?? null),
         'breadcrumbs' => [['label' => $catalogTitle]],
@@ -30,15 +30,15 @@
         </div>
 
         @if(count($contents ?? []) === 0)
-            @include('themes.starter.components.empty-state', ['emptyMessage' => 'Belum ada data.', 'emptyIcon' => 'layers'])
+            @include('themes.dlhk.components.empty-state', ['emptyMessage' => 'Belum ada data.', 'emptyIcon' => 'layers'])
         @else
             <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 @foreach($contents as $catalogItem)
-                    @include('themes.starter.components.dynamic-card', ['dynamicItem' => $catalogItem])
+                    @include('themes.dlhk.components.dynamic-card', ['dynamicItem' => $catalogItem])
                 @endforeach
             </div>
             @if(method_exists($contents, 'links'))
-                {{ $contents->links('themes.starter.components.pagination') }}
+                {{ $contents->links('themes.dlhk.components.pagination') }}
             @endif
         @endif
     </div>

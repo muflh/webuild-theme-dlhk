@@ -2,7 +2,7 @@
     Halaman Profil Website (/profil).
     Variabel: $application, $profile, $address, $profileData (opsional dari webuild-app).
 --}}
-@extends('themes.starter.layouts.public')
+@extends('themes.dlhk.layouts.public')
 
 @php
     if (! isset($profileData)) {
@@ -93,7 +93,7 @@
 @endphp
 
 @section('content')
-    @include('themes.starter.components.page-header', [
+    @include('themes.dlhk.components.page-header', [
         'title' => $profileData['display_name'],
         'subtitle' => $profileData['tagline'],
         'breadcrumbs' => [['label' => 'Profil Website']],
@@ -109,7 +109,7 @@
                     </div>
                 @else
                     <div class="size-20 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0">
-                        @include('themes.starter.components.icon', ['name' => 'building', 'class' => 'size-8'])
+                        @include('themes.dlhk.components.icon', ['name' => 'building', 'class' => 'size-8'])
                     </div>
                 @endif
 
@@ -163,7 +163,7 @@
                                 <div class="space-y-3 text-sm text-slate-700">
                                     @if(!empty($profileData['phone']))
                                         <div class="flex items-start gap-3">
-                                            @include('themes.starter.components.icon', ['name' => 'phone', 'class' => 'size-4 text-primary mt-0.5'])
+                                            @include('themes.dlhk.components.icon', ['name' => 'phone', 'class' => 'size-4 text-primary mt-0.5'])
                                             <div>
                                                 <a href="tel:{{ $profileData['phone'] }}" class="font-semibold text-slate-900 hover:text-primary block">{{ $profileData['phone'] }}</a>
                                                 @if(!empty($profileData['whatsapp_url']))
@@ -174,13 +174,13 @@
                                     @endif
                                     @if(!empty($profileData['email']))
                                         <div class="flex items-start gap-3">
-                                            @include('themes.starter.components.icon', ['name' => 'mail', 'class' => 'size-4 text-primary mt-0.5'])
+                                            @include('themes.dlhk.components.icon', ['name' => 'mail', 'class' => 'size-4 text-primary mt-0.5'])
                                             <a href="mailto:{{ $profileData['email'] }}" class="font-semibold text-slate-900 hover:text-primary break-all">{{ $profileData['email'] }}</a>
                                         </div>
                                     @endif
                                     @if(!empty($profileData['website_url']))
                                         <div class="flex items-start gap-3">
-                                            @include('themes.starter.components.icon', ['name' => 'globe', 'class' => 'size-4 text-primary mt-0.5'])
+                                            @include('themes.dlhk.components.icon', ['name' => 'globe', 'class' => 'size-4 text-primary mt-0.5'])
                                             <a href="{{ $profileData['website_url'] }}" target="_blank" rel="noopener noreferrer" class="font-semibold text-primary hover:underline break-all">{{ $profileData['website_url'] }}</a>
                                         </div>
                                     @endif
@@ -196,10 +196,10 @@
                                         <a href="{{ $social['url'] }}" target="_blank" rel="noopener noreferrer"
                                            class="flex items-center justify-between gap-2 rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm font-semibold text-slate-800 hover:border-primary hover:text-primary transition-colors">
                                             <span class="flex items-center gap-2 min-w-0">
-                                                @include('themes.starter.components.icon', ['name' => $social['icon'], 'class' => 'size-4 text-primary'])
+                                                @include('themes.dlhk.components.icon', ['name' => $social['icon'], 'class' => 'size-4 text-primary'])
                                                 <span class="truncate">{{ $social['label'] }}</span>
                                             </span>
-                                            @include('themes.starter.components.icon', ['name' => 'external-link', 'class' => 'size-3.5 text-slate-400'])
+                                            @include('themes.dlhk.components.icon', ['name' => 'external-link', 'class' => 'size-3.5 text-slate-400'])
                                         </a>
                                     @endforeach
                                 </div>
@@ -213,7 +213,7 @@
                         <h3 class="text-lg font-bold text-slate-900">Alamat &amp; Peta</h3>
                         @if(!empty($profileData['full_address']))
                             <div class="flex items-start gap-2.5 text-sm sm:text-base text-slate-700 leading-relaxed">
-                                @include('themes.starter.components.icon', ['name' => 'map-pin', 'class' => 'size-5 text-primary mt-0.5'])
+                                @include('themes.dlhk.components.icon', ['name' => 'map-pin', 'class' => 'size-5 text-primary mt-0.5'])
                                 <span>{{ $profileData['full_address'] }}</span>
                             </div>
                         @endif
@@ -226,7 +226,7 @@
                             <div>
                                 <a href="{{ $profileData['map']['external_url'] }}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
                                     <span>Buka di Google Maps</span>
-                                    @include('themes.starter.components.icon', ['name' => 'external-link', 'class' => 'size-4'])
+                                    @include('themes.dlhk.components.icon', ['name' => 'external-link', 'class' => 'size-4'])
                                 </a>
                             </div>
                         @endif

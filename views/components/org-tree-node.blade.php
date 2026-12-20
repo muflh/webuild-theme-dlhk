@@ -8,7 +8,7 @@
         @if(data_get($treeHolder, 'photo_url'))
             <img src="{{ data_get($treeHolder, 'photo_url') }}" alt="" class="size-12 rounded-full object-cover">
         @else
-            <span class="flex size-12 items-center justify-center rounded-full bg-slate-100 text-slate-400">@include('themes.starter.components.icon', ['name' => 'user', 'class' => 'size-5'])</span>
+            <span class="flex size-12 items-center justify-center rounded-full bg-slate-100 text-slate-400">@include('themes.dlhk.components.icon', ['name' => 'user', 'class' => 'size-5'])</span>
         @endif
         <div class="min-w-0">
             <a href="{{ data_get($orgNode, 'slug') ? route('public.organization-structures.show', data_get($orgNode, 'slug')) : '#' }}" class="font-semibold text-slate-900 hover:text-primary">{{ data_get($orgNode, 'position_name') }}</a>
@@ -20,7 +20,7 @@
     @if($treeChildren->isNotEmpty())
         <ul class="ml-6 mt-3 space-y-3 border-l-2 border-slate-200 pl-6">
             @foreach($treeChildren as $treeChild)
-                @include('themes.starter.components.org-tree-node', ['orgNode' => $treeChild, 'orgDepth' => $orgDepth + 1])
+                @include('themes.dlhk.components.org-tree-node', ['orgNode' => $treeChild, 'orgDepth' => $orgDepth + 1])
             @endforeach
         </ul>
     @endif

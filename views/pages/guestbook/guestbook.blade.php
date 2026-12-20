@@ -2,19 +2,19 @@
     Buku tamu digital (/f/guestbook).
     Variabel: $categories (id, name), $pageSettings. Field sesuai StoreGuestbookRequest.
 --}}
-@extends('themes.starter.layouts.public')
+@extends('themes.dlhk.layouts.public')
 
 @php
     $guestTitle = $pageSettings['title'] ?? 'Buku Tamu';
 @endphp
 
 @section('content')
-    @include('themes.starter.components.page-header', ['title' => $guestTitle, 'subtitle' => $pageSettings['subtitle'] ?? 'Catat kunjungan Anda ke kantor kami.', 'breadcrumbs' => [['label' => $guestTitle]]])
+    @include('themes.dlhk.components.page-header', ['title' => $guestTitle, 'subtitle' => $pageSettings['subtitle'] ?? 'Catat kunjungan Anda ke kantor kami.', 'breadcrumbs' => [['label' => $guestTitle]]])
 
     <div class="container-page max-w-2xl py-10">
         <form action="{{ route('public.guestbook.store') }}" method="POST" class="card space-y-5 p-6 sm:p-8">
             @csrf
-            @include('themes.starter.components.flash')
+            @include('themes.dlhk.components.flash')
             <div class="grid gap-5 sm:grid-cols-2">
                 <div class="sm:col-span-2">
                     <label for="name" class="form-label">Nama lengkap</label>

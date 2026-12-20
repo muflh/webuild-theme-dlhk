@@ -2,7 +2,7 @@
     Indeks berita/artikel (/news, /article, /f/{feature}).
     Variabel: $feature, $contents (paginator), $featuredContents, $availableCategories, $pageSettings, $layoutVariant (grid|list).
 --}}
-@extends('themes.starter.layouts.public')
+@extends('themes.dlhk.layouts.public')
 
 @php
     $indexTitle = $pageSettings['title'] ?? data_get($feature ?? null, 'name', 'Berita');
@@ -10,7 +10,7 @@
 @endphp
 
 @section('content')
-    @include('themes.starter.components.page-header', [
+    @include('themes.dlhk.components.page-header', [
         'title' => $indexTitle,
         'subtitle' => $pageSettings['subtitle'] ?? data_get($feature ?? null, 'description'),
         'breadcrumbs' => [['label' => $indexTitle]],
@@ -29,21 +29,21 @@
                 <form method="GET" class="flex-1">
                     <input type="search" name="search" value="{{ request('search') }}" placeholder="Cari {{ mb_strtolower($indexTitle) }}..." class="form-input md:w-64" aria-label="Cari">
                 </form>
-                <a href="{{ request()->fullUrlWithQuery(['layout' => 'grid']) }}" class="btn btn-sm {{ $indexVariant === 'grid' ? 'btn-primary' : 'btn-ghost' }}" aria-label="Tampilan grid">@include('themes.starter.components.icon', ['name' => 'grid', 'class' => 'size-4'])</a>
-                <a href="{{ request()->fullUrlWithQuery(['layout' => 'list']) }}" class="btn btn-sm {{ $indexVariant === 'list' ? 'btn-primary' : 'btn-ghost' }}" aria-label="Tampilan daftar">@include('themes.starter.components.icon', ['name' => 'list', 'class' => 'size-4'])</a>
+                <a href="{{ request()->fullUrlWithQuery(['layout' => 'grid']) }}" class="btn btn-sm {{ $indexVariant === 'grid' ? 'btn-primary' : 'btn-ghost' }}" aria-label="Tampilan grid">@include('themes.dlhk.components.icon', ['name' => 'grid', 'class' => 'size-4'])</a>
+                <a href="{{ request()->fullUrlWithQuery(['layout' => 'list']) }}" class="btn btn-sm {{ $indexVariant === 'list' ? 'btn-primary' : 'btn-ghost' }}" aria-label="Tampilan daftar">@include('themes.dlhk.components.icon', ['name' => 'list', 'class' => 'size-4'])</a>
             </div>
         </div>
 
         @if(count($contents ?? []) === 0)
-            @include('themes.starter.components.empty-state', ['emptyMessage' => 'Belum ada konten yang sesuai.', 'emptyIcon' => 'megaphone'])
+            @include('themes.dlhk.components.empty-state', ['emptyMessage' => 'Belum ada konten yang sesuai.', 'emptyIcon' => 'megaphone'])
         @else
             <div class="{{ $indexVariant === 'list' ? 'space-y-4' : 'grid gap-6 sm:grid-cols-2 lg:grid-cols-3' }}">
                 @foreach($contents as $indexItem)
-                    @include('themes.starter.components.content-card', ['item' => $indexItem, 'cardVariant' => $indexVariant === 'list' ? 'list' : 'grid', 'cardType' => request()->routeIs('public.news.*') ? 'news' : 'article'])
+                    @include('themes.dlhk.components.content-card', ['item' => $indexItem, 'cardVariant' => $indexVariant === 'list' ? 'list' : 'grid', 'cardType' => request()->routeIs('public.news.*') ? 'news' : 'article'])
                 @endforeach
             </div>
             @if(method_exists($contents, 'links'))
-                {{ $contents->links('themes.starter.components.pagination') }}
+                {{ $contents->links('themes.dlhk.components.pagination') }}
             @endif
         @endif
     </div>

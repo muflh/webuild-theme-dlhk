@@ -8,7 +8,7 @@
         $pageSingleColumn = $pageColumns->count() <= 1;
     @endphp
     @if($pageSingleColumn)
-        @include('themes.starter.components.render-section', [
+        @include('themes.dlhk.components.render-section', [
             'sectionItem' => $pageColumns->first() ?? $pageSection,
             'area' => 'main',
             'section' => $pageSection,
@@ -24,7 +24,7 @@
                             7 => 'lg:col-span-7', 8 => 'lg:col-span-8', 9 => 'lg:col-span-9', 10 => 'lg:col-span-10', 11 => 'lg:col-span-11'][(int) data_get($pageColumn, 'col_span', 12)] ?? 'lg:col-span-12';
                     @endphp
                     <div class="section-col {{ $columnSpan }}">
-                        @include('themes.starter.components.render-section', [
+                        @include('themes.dlhk.components.render-section', [
                             'sectionItem' => $pageColumn,
                             'area' => 'main',
                             'section' => $pageSection,

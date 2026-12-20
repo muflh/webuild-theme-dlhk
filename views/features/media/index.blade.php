@@ -2,14 +2,14 @@
     Galeri media (/media).
     Variabel: $feature, $contents (paginator media), $availableCategories, $currentCategory, $pageSettings.
 --}}
-@extends('themes.starter.layouts.public')
+@extends('themes.dlhk.layouts.public')
 
 @php
     $mediaIndexTitle = $pageSettings['title'] ?? data_get($feature ?? null, 'name', 'Galeri');
 @endphp
 
 @section('content')
-    @include('themes.starter.components.page-header', [
+    @include('themes.dlhk.components.page-header', [
         'title' => data_get($currentCategory ?? null, 'name') ?? $mediaIndexTitle,
         'subtitle' => $pageSettings['subtitle'] ?? data_get($feature ?? null, 'description'),
         'breadcrumbs' => array_values(array_filter([
@@ -30,7 +30,7 @@
         @endif
 
         @if(count($contents ?? []) === 0)
-            @include('themes.starter.components.empty-state', ['emptyMessage' => 'Belum ada media.', 'emptyIcon' => 'image'])
+            @include('themes.dlhk.components.empty-state', ['emptyMessage' => 'Belum ada media.', 'emptyIcon' => 'image'])
         @else
             <div class="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
                 @foreach($contents as $mediaItem)
@@ -45,7 +45,7 @@
                             @endif
                             @if(data_get($mediaItem, 'type') === 'video')
                                 <span class="absolute left-1/2 top-1/2 flex size-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-primary">
-                                    @include('themes.starter.components.icon', ['name' => 'play', 'class' => 'size-5'])
+                                    @include('themes.dlhk.components.icon', ['name' => 'play', 'class' => 'size-5'])
                                 </span>
                             @endif
                         </div>
@@ -59,7 +59,7 @@
                 @endforeach
             </div>
             @if(method_exists($contents, 'links'))
-                {{ $contents->links('themes.starter.components.pagination') }}
+                {{ $contents->links('themes.dlhk.components.pagination') }}
             @endif
         @endif
     </div>

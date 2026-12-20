@@ -3,7 +3,7 @@
     Variabel: $content (title, thumbnail_url, attribute_values, published_at), $category (name, slug, attributes: key, label, type),
     $relatedContents, $comments.
 --}}
-@extends('themes.starter.layouts.public')
+@extends('themes.dlhk.layouts.public')
 
 @php
     $dynamicValues = (array) (data_get($content, 'attribute_values') ?? []);
@@ -13,7 +13,7 @@
 @endphp
 
 @section('content')
-    @include('themes.starter.components.page-header', [
+    @include('themes.dlhk.components.page-header', [
         'title' => data_get($content, 'title'),
         'subtitle' => null,
         'breadcrumbs' => array_values(array_filter([
@@ -57,7 +57,7 @@
                     <p class="text-sm text-slate-500 sm:col-span-2">Tidak ada rincian tambahan.</p>
                 @endforelse
             </dl>
-            @include('themes.starter.components.comments', ['config' => [], 'commentable' => $content, 'commentableType' => 'dynamic-content'])
+            @include('themes.dlhk.components.comments', ['config' => [], 'commentable' => $content, 'commentableType' => 'dynamic-content'])
         </div>
 
         @if(collect($relatedContents ?? [])->isNotEmpty())
@@ -65,7 +65,7 @@
                 <h2 class="mb-4 font-semibold text-slate-900">Lainnya</h2>
                 <div class="space-y-4">
                     @foreach(collect($relatedContents)->take(5) as $relatedItem)
-                        @include('themes.starter.components.dynamic-card', ['dynamicItem' => $relatedItem])
+                        @include('themes.dlhk.components.dynamic-card', ['dynamicItem' => $relatedItem])
                     @endforeach
                 </div>
             </aside>

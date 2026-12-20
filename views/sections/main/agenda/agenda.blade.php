@@ -13,7 +13,7 @@
 @endphp
 <section class="section" data-section-type="agenda" id="agenda">
     <div class="container-page">
-        @include('themes.starter.components.section-heading', [
+        @include('themes.dlhk.components.section-heading', [
             'title' => $config['title'] ?? 'Agenda Kegiatan',
             'subtitle' => $config['subtitle'] ?? 'Jadwal kegiatan dan acara resmi instansi.',
             'headingBadge' => $config['badge'] ?? $agendaLabel,
@@ -21,11 +21,11 @@
             'headingActionUrl' => $config['button_url'] ?? route('public.agenda.index'),
         ])
         @if($agendaItems->isEmpty())
-            @include('themes.starter.components.empty-state', ['emptyMessage' => "Tidak ada agenda {$agendaLabel}.", 'emptyIcon' => 'calendar'])
+            @include('themes.dlhk.components.empty-state', ['emptyMessage' => "Tidak ada agenda {$agendaLabel}.", 'emptyIcon' => 'calendar'])
         @else
             <div class="grid gap-4 md:grid-cols-2">
                 @foreach($agendaItems as $agendaItem)
-                    @include('themes.starter.components.agenda-item', ['agenda' => $agendaItem])
+                    @include('themes.dlhk.components.agenda-item', ['agenda' => $agendaItem])
                 @endforeach
             </div>
         @endif

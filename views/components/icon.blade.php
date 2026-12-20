@@ -1,6 +1,6 @@
 {{--
     Ikon SVG inline (gaya garis, viewBox 24).
-    Pemakaian: @include('themes.starter.components.icon', ['name' => 'calendar', 'class' => 'size-4'])
+    Pemakaian: @include('themes.dlhk.components.icon', ['name' => 'calendar', 'class' => 'size-4'])
 --}}
 @php
     $paths = [

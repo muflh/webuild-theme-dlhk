@@ -18,7 +18,7 @@
 @endphp
 <section class="section" data-section-type="media_gallery" id="galeri">
     <div class="container-page" data-filter-group>
-        @include('themes.starter.components.section-heading', [
+        @include('themes.dlhk.components.section-heading', [
             'title' => $config['title'] ?? 'Galeri Kegiatan',
             'subtitle' => $config['subtitle'] ?? 'Dokumentasi foto dan video kegiatan instansi.',
             'headingActionText' => 'Lihat galeri',
@@ -35,7 +35,7 @@
         @endif
 
         @if($galleryItems->isEmpty())
-            @include('themes.starter.components.empty-state', ['emptyMessage' => 'Belum ada dokumentasi.', 'emptyIcon' => 'image'])
+            @include('themes.dlhk.components.empty-state', ['emptyMessage' => 'Belum ada dokumentasi.', 'emptyIcon' => 'image'])
         @elseif($galleryVariant === 'marquee')
             <div class="overflow-hidden">
                 <div class="flex w-max animate-marquee gap-4 hover:[animation-play-state:paused]">
@@ -59,7 +59,7 @@
                         </div>
                         @if(data_get($mediaItem, 'type') === 'video')
                             <span class="absolute left-1/2 top-1/2 flex size-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-primary">
-                                @include('themes.starter.components.icon', ['name' => 'play', 'class' => 'size-5'])
+                                @include('themes.dlhk.components.icon', ['name' => 'play', 'class' => 'size-5'])
                             </span>
                         @endif
                     </a>

@@ -41,7 +41,7 @@
     @endif
 
     {{-- CSS & JS hasil build (dist/) didaftarkan di theme.json → assets --}}
-    @themeAssets('starter')
+    @themeAssets('dlhk')
 
     {{-- Warna dari pengaturan tema menjadi token Tailwind: bg-primary, text-secondary, dll. --}}
     <style>
@@ -62,13 +62,13 @@
 <body class="flex min-h-screen flex-col bg-white font-sans text-slate-800 antialiased">
     <a href="#konten-utama" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:shadow">Lewati ke konten utama</a>
 
-    @include('themes.starter.layouts.header')
+    @include('themes.dlhk.layouts.header')
 
     <main id="konten-utama" class="flex-1">
         @yield('content')
     </main>
 
-    @include('themes.starter.layouts.footer')
+    @include('themes.dlhk.layouts.footer')
 
     @stack('scripts')
 </body>

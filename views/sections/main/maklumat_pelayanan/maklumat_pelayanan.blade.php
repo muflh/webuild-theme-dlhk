@@ -14,7 +14,7 @@
         <div class="grid items-center gap-10 lg:grid-cols-5">
             <div class="lg:col-span-3">
                 <span class="mb-4 inline-flex size-12 items-center justify-center rounded-xl {{ $maklumatPrimary ? 'bg-white/15' : 'bg-primary/10 text-primary' }}">
-                    @include('themes.starter.components.icon', ['name' => 'quote', 'class' => 'size-6'])
+                    @include('themes.dlhk.components.icon', ['name' => 'quote', 'class' => 'size-6'])
                 </span>
                 <h2 class="text-2xl font-bold sm:text-3xl {{ $maklumatPrimary ? '' : 'text-slate-900' }}">{{ $maklumatTitle }}</h2>
                 <blockquote class="mt-5 text-lg leading-relaxed {{ $maklumatPrimary ? 'text-white/90' : 'text-slate-600' }}">“{{ $maklumatText }}”</blockquote>
@@ -22,7 +22,7 @@
                     <div class="mt-8 flex flex-wrap gap-3">
                         <a href="{{ route('public.documents.show', data_get($maklumatDoc, 'slug')) }}" class="btn {{ $maklumatPrimary ? 'btn-light' : 'btn-primary' }}">{{ $config['button_text'] ?? 'Lihat Dokumen' }}</a>
                         <a href="{{ route('public.documents.download', data_get($maklumatDoc, 'id')) }}" class="btn {{ $maklumatPrimary ? 'border border-white/40 hover:bg-white/10' : 'btn-outline' }}">
-                            @include('themes.starter.components.icon', ['name' => 'download', 'class' => 'size-4']) Unduh
+                            @include('themes.dlhk.components.icon', ['name' => 'download', 'class' => 'size-4']) Unduh
                         </a>
                     </div>
                 @endif

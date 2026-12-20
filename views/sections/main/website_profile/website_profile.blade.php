@@ -85,9 +85,9 @@
     <section class="section border-b border-slate-200 bg-white" data-section-type="website_profile">
         <div class="container-page">
             @if($layoutOrientation === 'horizontal')
-                @include('themes.starter.sections.main.website_profile.components.horizontal')
+                @include('themes.dlhk.sections.main.website_profile.components.horizontal')
             @else
-                @include('themes.starter.sections.main.website_profile.components.vertical')
+                @include('themes.dlhk.sections.main.website_profile.components.vertical')
             @endif
         </div>
     </section>

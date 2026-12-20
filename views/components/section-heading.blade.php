@@ -22,7 +22,7 @@
         @if(filled($headingActionUrl ?? null) && filled($headingActionText ?? null))
             <a href="{{ $headingActionUrl }}" class="btn btn-outline btn-sm shrink-0">
                 {{ $headingActionText }}
-                @include('themes.starter.components.icon', ['name' => 'arrow-right', 'class' => 'size-4'])
+                @include('themes.dlhk.components.icon', ['name' => 'arrow-right', 'class' => 'size-4'])
             </a>
         @endif
     </div>

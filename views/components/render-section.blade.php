@@ -27,7 +27,7 @@
     );
 
     $sectionView = $sectionType
-        ? \Webuild\ThemeKit\ThemeRegistry::resolveSection('starter', $sectionType, $sectionArea)
+        ? \Webuild\ThemeKit\ThemeRegistry::resolveSection('dlhk', $sectionType, $sectionArea)
         : null;
 @endphp
 

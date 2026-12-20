@@ -9,7 +9,7 @@
                 <img src="{{ $config['cover_url'] }}" alt="" class="size-28 shrink-0 rounded-xl object-cover" loading="lazy">
             @else
                 <span class="flex size-28 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                    @include('themes.starter.components.icon', ['name' => 'music', 'class' => 'size-10'])
+                    @include('themes.dlhk.components.icon', ['name' => 'music', 'class' => 'size-10'])
                 </span>
             @endif
             <div class="min-w-0 flex-1">

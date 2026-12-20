@@ -13,7 +13,7 @@
             <img src="{{ data_get($orgHolder, 'photo_url') }}" alt="Foto {{ $orgHolderName }}" class="size-full object-cover object-top" loading="lazy">
         @else
             <span class="flex size-full items-center justify-center text-primary/40">
-                @include('themes.starter.components.icon', ['name' => 'user', 'class' => 'size-16'])
+                @include('themes.dlhk.components.icon', ['name' => 'user', 'class' => 'size-16'])
             </span>
         @endif
     </div>

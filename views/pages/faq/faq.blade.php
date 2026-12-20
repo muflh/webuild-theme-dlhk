@@ -2,7 +2,7 @@
     Halaman FAQ (/f/faqs).
     Variabel: $faqs, $categories (daftar nama kategori), $category (terpilih), $search, $pageSettings (title, subtitle, show_category_filter).
 --}}
-@extends('themes.starter.layouts.public')
+@extends('themes.dlhk.layouts.public')
 
 @php
     $faqPageTitle = $pageSettings['title'] ?? 'Pertanyaan Umum';
@@ -10,7 +10,7 @@
 @endphp
 
 @section('content')
-    @include('themes.starter.components.page-header', ['title' => $faqPageTitle, 'subtitle' => $pageSettings['subtitle'] ?? null, 'breadcrumbs' => [['label' => $faqPageTitle]]])
+    @include('themes.dlhk.components.page-header', ['title' => $faqPageTitle, 'subtitle' => $pageSettings['subtitle'] ?? null, 'breadcrumbs' => [['label' => $faqPageTitle]]])
 
     <div class="container-page max-w-3xl py-10">
         <form method="GET" class="mb-6 flex gap-2">
@@ -34,9 +34,9 @@
 
         <div class="space-y-3">
             @forelse(($faqs ?? []) as $faqItem)
-                @include('themes.starter.components.faq-item', ['faqItem' => $faqItem, 'faqOpen' => false])
+                @include('themes.dlhk.components.faq-item', ['faqItem' => $faqItem, 'faqOpen' => false])
             @empty
-                @include('themes.starter.components.empty-state', ['emptyMessage' => 'Pertanyaan tidak ditemukan.', 'emptyIcon' => 'help'])
+                @include('themes.dlhk.components.empty-state', ['emptyMessage' => 'Pertanyaan tidak ditemukan.', 'emptyIcon' => 'help'])
             @endforelse
         </div>
     </div>

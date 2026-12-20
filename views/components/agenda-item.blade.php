@@ -14,7 +14,7 @@
             <span class="text-2xl font-bold leading-none">{{ $agendaStart->format('d') }}</span>
             <span class="mt-1 text-xs uppercase">{{ $agendaStart->translatedFormat('M') }}</span>
         @else
-            @include('themes.starter.components.icon', ['name' => 'calendar', 'class' => 'size-6'])
+            @include('themes.dlhk.components.icon', ['name' => 'calendar', 'class' => 'size-6'])
         @endif
     </div>
     <div class="min-w-0 flex-1">
@@ -24,13 +24,13 @@
         <div class="mt-2 space-y-1 text-xs text-slate-500">
             @if($agendaStart)
                 <p class="flex items-center gap-1.5">
-                    @include('themes.starter.components.icon', ['name' => 'clock', 'class' => 'size-3.5'])
+                    @include('themes.dlhk.components.icon', ['name' => 'clock', 'class' => 'size-3.5'])
                     {{ $agendaStart->format('H:i') }}@if($agendaEnd) – {{ $agendaEnd->format('H:i') }}@endif WIB
                 </p>
             @endif
             @if(data_get($agenda, 'location'))
                 <p class="flex items-center gap-1.5">
-                    @include('themes.starter.components.icon', ['name' => 'map-pin', 'class' => 'size-3.5'])
+                    @include('themes.dlhk.components.icon', ['name' => 'map-pin', 'class' => 'size-3.5'])
                     {{ data_get($agenda, 'location') }}
                 </p>
             @endif

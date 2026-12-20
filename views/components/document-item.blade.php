@@ -17,7 +17,7 @@
 
 <article class="card card-hover flex gap-4 p-4 {{ $docLayout === 'grid' ? 'flex-col' : 'items-center' }}">
     <span class="flex size-12 shrink-0 flex-col items-center justify-center rounded-xl bg-primary/10 text-primary">
-        @include('themes.starter.components.icon', ['name' => 'file', 'class' => 'size-5'])
+        @include('themes.dlhk.components.icon', ['name' => 'file', 'class' => 'size-5'])
         <span class="mt-0.5 text-[10px] font-bold">{{ \Illuminate\Support\Str::limit($docExt, 4, '') }}</span>
     </span>
     <div class="min-w-0 flex-1">
@@ -41,7 +41,7 @@
     </div>
     @if($docDownloadUrl)
         <a href="{{ $docDownloadUrl }}" class="btn btn-outline btn-sm shrink-0 {{ $docLayout === 'grid' ? 'w-full' : '' }}">
-            @include('themes.starter.components.icon', ['name' => 'download', 'class' => 'size-4'])
+            @include('themes.dlhk.components.icon', ['name' => 'download', 'class' => 'size-4'])
             Unduh
         </a>
     @endif

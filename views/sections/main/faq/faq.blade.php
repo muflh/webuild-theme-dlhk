@@ -16,7 +16,7 @@
 <section class="section section-muted" data-section-type="faq" id="faq">
     <div class="{{ $faqInColumn ? '' : 'container-page' }} {{ $faqHorizontal ? 'grid gap-10 lg:grid-cols-3' : '' }}">
         <div>
-            @include('themes.starter.components.section-heading', [
+            @include('themes.dlhk.components.section-heading', [
                 'title' => $config['title'] ?? 'Pertanyaan Umum',
                 'subtitle' => $config['subtitle'] ?? 'Jawaban atas pertanyaan yang sering diajukan masyarakat.',
                 'headingAlign' => $faqHorizontal || $faqInColumn ? 'left' : 'center',
@@ -27,9 +27,9 @@
         </div>
         <div class="{{ $faqHorizontal ? 'lg:col-span-2' : ($faqInColumn ? 'mt-4' : 'mx-auto max-w-3xl') }} space-y-3" @unless($config['allow_multiple'] ?? true) data-accordion="single" @endunless>
             @forelse($faqItems as $faqItem)
-                @include('themes.starter.components.faq-item', ['faqItem' => $faqItem, 'faqOpen' => $faqOpenFirst && $loop->first])
+                @include('themes.dlhk.components.faq-item', ['faqItem' => $faqItem, 'faqOpen' => $faqOpenFirst && $loop->first])
             @empty
-                @include('themes.starter.components.empty-state', ['emptyMessage' => 'Belum ada pertanyaan yang diterbitkan.', 'emptyIcon' => 'help'])
+                @include('themes.dlhk.components.empty-state', ['emptyMessage' => 'Belum ada pertanyaan yang diterbitkan.', 'emptyIcon' => 'help'])
             @endforelse
         </div>
     </div>

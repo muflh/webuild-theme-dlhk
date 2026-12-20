@@ -17,7 +17,7 @@
         <ul class="space-y-3">
             @foreach($contactItems as $contactItem)
                 <li class="flex gap-2.5">
-                    @include('themes.starter.components.icon', ['name' => $contactItem['icon'], 'class' => 'mt-0.5 size-4 text-primary'])
+                    @include('themes.dlhk.components.icon', ['name' => $contactItem['icon'], 'class' => 'mt-0.5 size-4 text-primary'])
                     <a href="{{ $contactItem['href'] }}" class="hover:text-white">{{ $contactItem['value'] }}</a>
                 </li>
             @endforeach
@@ -26,7 +26,7 @@
 @else
     <section class="section" data-section-type="contact" id="kontak">
         <div class="container-page">
-            @include('themes.starter.components.section-heading', [
+            @include('themes.dlhk.components.section-heading', [
                 'title' => $contactTitle,
                 'subtitle' => $config['subtitle'] ?? 'Kami siap membantu kebutuhan informasi dan layanan Anda.',
                 'headingAlign' => 'center',
@@ -35,14 +35,14 @@
                 @forelse($contactItems as $contactItem)
                     <a href="{{ $contactItem['href'] }}" class="card card-hover flex flex-col items-center p-6 text-center" @if($contactItem['icon'] === 'map-pin') target="_blank" rel="noopener" @endif>
                         <span class="mb-4 flex size-12 items-center justify-center rounded-full bg-primary/10 text-primary">
-                            @include('themes.starter.components.icon', ['name' => $contactItem['icon'], 'class' => 'size-5'])
+                            @include('themes.dlhk.components.icon', ['name' => $contactItem['icon'], 'class' => 'size-5'])
                         </span>
                         <p class="text-sm font-semibold text-slate-900">{{ $contactItem['label'] }}</p>
                         <p class="mt-1 text-sm text-slate-600">{{ $contactItem['value'] }}</p>
                     </a>
                 @empty
                     <div class="md:col-span-3">
-                        @include('themes.starter.components.empty-state', ['emptyMessage' => 'Lengkapi profil instansi untuk menampilkan kontak.', 'emptyIcon' => 'phone'])
+                        @include('themes.dlhk.components.empty-state', ['emptyMessage' => 'Lengkapi profil instansi untuk menampilkan kontak.', 'emptyIcon' => 'phone'])
                     </div>
                 @endforelse
             </div>

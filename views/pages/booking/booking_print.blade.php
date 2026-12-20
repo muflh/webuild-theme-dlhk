@@ -1,10 +1,10 @@
 {{-- Bukti reservasi siap cetak. Variabel: $booking. --}}
-@extends('themes.starter.layouts.public')
+@extends('themes.dlhk.layouts.public')
 
 @section('content')
     <div class="container-page max-w-2xl py-10">
         <div class="no-print mb-6 flex justify-end">
-            <button type="button" onclick="window.print()" class="btn btn-primary">@include('themes.starter.components.icon', ['name' => 'printer', 'class' => 'size-4']) Cetak</button>
+            <button type="button" onclick="window.print()" class="btn btn-primary">@include('themes.dlhk.components.icon', ['name' => 'printer', 'class' => 'size-4']) Cetak</button>
         </div>
         <div class="card p-8">
             <div class="flex items-center justify-between border-b border-dashed border-slate-300 pb-6">

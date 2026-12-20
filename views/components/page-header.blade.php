@@ -7,7 +7,7 @@
         <nav aria-label="Breadcrumb" class="mb-4 flex flex-wrap items-center gap-1.5 text-sm text-slate-500">
             <a href="{{ route('home') }}" class="hover:text-primary">Beranda</a>
             @foreach(($breadcrumbs ?? []) as $crumb)
-                @include('themes.starter.components.icon', ['name' => 'chevron-right', 'class' => 'size-3.5 text-slate-400'])
+                @include('themes.dlhk.components.icon', ['name' => 'chevron-right', 'class' => 'size-3.5 text-slate-400'])
                 @if(! empty($crumb['url']))
                     <a href="{{ $crumb['url'] }}" class="hover:text-primary">{{ $crumb['label'] }}</a>
                 @else

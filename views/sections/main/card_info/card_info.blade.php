@@ -21,7 +21,7 @@
                 @if(! empty($config['button_text']) && ! empty($config['button_url']))
                     <a href="{{ $config['button_url'] }}" @if(! empty($config['open_in_new_tab'])) target="_blank" rel="noopener" @endif class="btn btn-primary mt-6 self-start">
                         {{ $config['button_text'] }}
-                        @include('themes.starter.components.icon', ['name' => 'arrow-right', 'class' => 'size-4'])
+                        @include('themes.dlhk.components.icon', ['name' => 'arrow-right', 'class' => 'size-4'])
                     </a>
                 @endif
             </div>

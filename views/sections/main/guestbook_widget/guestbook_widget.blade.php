@@ -11,7 +11,7 @@
         <div class="flex flex-col items-center gap-8 rounded-3xl bg-linear-to-br from-primary to-secondary p-8 text-white sm:p-12 md:flex-row">
             <div class="flex-1">
                 <span class="mb-4 inline-flex size-12 items-center justify-center rounded-xl bg-white/15">
-                    @include('themes.starter.components.icon', ['name' => 'users', 'class' => 'size-6'])
+                    @include('themes.dlhk.components.icon', ['name' => 'users', 'class' => 'size-6'])
                 </span>
                 <h2 class="text-2xl font-bold sm:text-3xl">{{ $config['title'] ?? 'Buku Tamu Digital' }}</h2>
                 <p class="mt-3 max-w-xl text-white/85">{{ $config['subtitle'] ?? 'Berkunjung ke kantor kami? Catat kunjungan Anda secara daring agar pelayanan lebih cepat.' }}</p>

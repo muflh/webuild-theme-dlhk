@@ -9,7 +9,7 @@
         @if($appLogo)
             <img src="{{ $appLogo }}" alt="" class="size-full object-contain p-1.5" loading="lazy">
         @else
-            @include('themes.starter.components.icon', ['name' => 'apps', 'class' => 'size-6'])
+            @include('themes.dlhk.components.icon', ['name' => 'apps', 'class' => 'size-6'])
         @endif
     </span>
     <h3 class="font-semibold text-slate-900 group-hover:text-primary">{{ data_get($appItem, 'name') }}</h3>

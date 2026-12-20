@@ -33,7 +33,7 @@
                 @endif
             @else
                 <div class="flex aspect-video items-center justify-center rounded-2xl bg-slate-100 text-slate-300">
-                    @include('themes.starter.components.icon', ['name' => 'image', 'class' => 'size-12'])
+                    @include('themes.dlhk.components.icon', ['name' => 'image', 'class' => 'size-12'])
                 </div>
             @endif
             @if(filled($config['caption'] ?? null))

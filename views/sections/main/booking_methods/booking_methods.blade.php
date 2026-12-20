@@ -12,7 +12,7 @@
 @endphp
 <section class="section section-muted" data-section-type="booking_methods">
     <div class="container-page">
-        @include('themes.starter.components.section-heading', [
+        @include('themes.dlhk.components.section-heading', [
             'title' => $config['title'] ?? 'Reservasi Kunjungan',
             'subtitle' => $config['subtitle'] ?? 'Atur jadwal kunjungan Anda secara daring dalam tiga langkah.',
             'headingAlign' => 'center',
@@ -21,7 +21,7 @@
             @foreach($bookingSteps as $step)
                 <li class="card flex gap-4 p-6 {{ $bookingHorizontal ? 'flex-col' : 'items-start' }}">
                     <span class="flex size-12 shrink-0 items-center justify-center rounded-xl bg-primary text-white">
-                        @include('themes.starter.components.icon', ['name' => $step['icon'], 'class' => 'size-6'])
+                        @include('themes.dlhk.components.icon', ['name' => $step['icon'], 'class' => 'size-6'])
                     </span>
                     <div>
                         <p class="text-xs font-semibold uppercase tracking-wider text-primary">Langkah {{ $loop->iteration }}</p>

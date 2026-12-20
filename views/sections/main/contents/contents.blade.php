@@ -19,7 +19,7 @@
 @endphp
 <section class="section" data-section-type="contents" id="berita">
     <div class="container-page">
-        @include('themes.starter.components.section-heading', [
+        @include('themes.dlhk.components.section-heading', [
             'title' => $config['title'] ?? 'Berita & Informasi Terbaru',
             'subtitle' => $config['subtitle'] ?? 'Kabar resmi seputar kegiatan, kebijakan, dan layanan instansi.',
             'headingActionText' => $config['button_text'] ?? 'Lihat semua',
@@ -27,16 +27,16 @@
         ])
 
         @if($contentsItems->isEmpty())
-            @include('themes.starter.components.empty-state', ['emptyMessage' => 'Belum ada berita yang diterbitkan.', 'emptyIcon' => 'megaphone'])
+            @include('themes.dlhk.components.empty-state', ['emptyMessage' => 'Belum ada berita yang diterbitkan.', 'emptyIcon' => 'megaphone'])
         @elseif($contentsVariant === 'featured_list')
             <div class="grid gap-6 lg:grid-cols-5">
                 <div class="lg:col-span-3">
-                    @include('themes.starter.components.content-card', ['item' => $contentsItems->first(), 'cardVariant' => 'grid'])
+                    @include('themes.dlhk.components.content-card', ['item' => $contentsItems->first(), 'cardVariant' => 'grid'])
                 </div>
                 <div class="card divide-y divide-slate-100 p-5 lg:col-span-2">
                     @foreach($contentsItems->skip(1) as $contentItem)
                         <div class="py-4 first:pt-0 last:pb-0">
-                            @include('themes.starter.components.content-card', ['item' => $contentItem, 'cardVariant' => 'compact'])
+                            @include('themes.dlhk.components.content-card', ['item' => $contentItem, 'cardVariant' => 'compact'])
                         </div>
                     @endforeach
                 </div>
@@ -44,13 +44,13 @@
         @elseif($contentsVariant === 'list')
             <div class="space-y-4">
                 @foreach($contentsItems as $contentItem)
-                    @include('themes.starter.components.content-card', ['item' => $contentItem, 'cardVariant' => 'list'])
+                    @include('themes.dlhk.components.content-card', ['item' => $contentItem, 'cardVariant' => 'list'])
                 @endforeach
             </div>
         @else
             <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 @foreach($contentsItems as $contentItem)
-                    @include('themes.starter.components.content-card', ['item' => $contentItem, 'cardVariant' => 'grid'])
+                    @include('themes.dlhk.components.content-card', ['item' => $contentItem, 'cardVariant' => 'grid'])
                 @endforeach
             </div>
         @endif

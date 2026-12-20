@@ -1,4 +1,4 @@
-// Interaksi ringan tema Starter tanpa framework.
+// Interaksi ringan tema DLHK tanpa framework.
 
 // Tombol buka/tutup: <button data-toggle="id-target">
 document.addEventListener('click', (event) => {

@@ -39,24 +39,24 @@
             @foreach($headerColumns as $area => $columnClass)
                 <div class="{{ $columnClass }}">
                     @foreach($layoutSections->get($area, collect()) as $headerSection)
-                        @include('themes.starter.components.render-section', ['sectionItem' => $headerSection, 'area' => 'header', 'section' => $headerSection])
+                        @include('themes.dlhk.components.render-section', ['sectionItem' => $headerSection, 'area' => 'header', 'section' => $headerSection])
                     @endforeach
                 </div>
             @endforeach
         @else
             <div class="flex min-w-0 items-center">
-                @include('themes.starter.sections.header.header_logo.header_logo', ['config' => []])
+                @include('themes.dlhk.sections.header.header_logo.header_logo', ['config' => []])
             </div>
             <div class="hidden flex-1 justify-center lg:flex">
-                @include('themes.starter.sections.header.header_menu.header_menu', ['config' => []])
+                @include('themes.dlhk.sections.header.header_menu.header_menu', ['config' => []])
             </div>
             <div class="flex items-center justify-end gap-2">
-                @include('themes.starter.sections.header.header_search.header_search', ['config' => []])
+                @include('themes.dlhk.sections.header.header_search.header_search', ['config' => []])
             </div>
         @endif
 
         <button type="button" class="btn btn-ghost -mr-2 p-2 lg:hidden" data-toggle="menu-mobile" aria-controls="menu-mobile" aria-expanded="false" aria-label="Buka menu">
-            @include('themes.starter.components.icon', ['name' => 'menu', 'class' => 'size-6'])
+            @include('themes.dlhk.components.icon', ['name' => 'menu', 'class' => 'size-6'])
         </button>
     </div>
 
@@ -71,7 +71,7 @@
                     <details class="group">
                         <summary class="flex items-center justify-between rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">
                             {{ $navItem['label'] }}
-                            @include('themes.starter.components.icon', ['name' => 'chevron-down', 'class' => 'size-4 transition group-open:rotate-180'])
+                            @include('themes.dlhk.components.icon', ['name' => 'chevron-down', 'class' => 'size-4 transition group-open:rotate-180'])
                         </summary>
                         <div class="ml-3 border-l border-slate-200 pl-3">
                             @foreach($navItem['children'] as $child)

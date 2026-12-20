@@ -27,7 +27,7 @@
 @if($refMode === 'individual' ? $refSingle : $refItems->isNotEmpty())
     <section class="section" data-section-type="content_reference">
         <div class="container-page">
-            @include('themes.starter.components.section-heading', $refHeading)
+            @include('themes.dlhk.components.section-heading', $refHeading)
 
             @if($refMode === 'individual')
                 @php
@@ -48,14 +48,14 @@
             @elseif(($config['display_mode'] ?? 'card') === 'list' || $refColumns === '1')
                 <div class="space-y-4">
                     @foreach($refItems as $refItem)
-                        @include('themes.starter.components.content-card', ['item' => $refItem, 'cardVariant' => $refColSpan <= 5 ? 'compact' : 'list'])
+                        @include('themes.dlhk.components.content-card', ['item' => $refItem, 'cardVariant' => $refColSpan <= 5 ? 'compact' : 'list'])
                     @endforeach
                 </div>
 
             @else
                 <div class="grid gap-6 {{ $refGridCols }}">
                     @foreach($refItems as $refItem)
-                        @include('themes.starter.components.content-card', ['item' => $refItem, 'cardVariant' => 'grid'])
+                        @include('themes.dlhk.components.content-card', ['item' => $refItem, 'cardVariant' => 'grid'])
                     @endforeach
                 </div>
             @endif

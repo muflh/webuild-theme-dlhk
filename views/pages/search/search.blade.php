@@ -2,7 +2,7 @@
     Hasil pencarian (/search?q=...).
     Variabel: $keyword (atau $query), $type, $counts, $results (paginator berisi model Content, Document, DynamicContent, Page), $pageSettings.
 --}}
-@extends('themes.starter.layouts.public')
+@extends('themes.dlhk.layouts.public')
 
 @php
     $searchKeyword = $keyword ?? $query ?? request('q', '');
@@ -26,7 +26,7 @@
 @endphp
 
 @section('content')
-    @include('themes.starter.components.page-header', [
+    @include('themes.dlhk.components.page-header', [
         'title' => $searchKeyword !== '' ? "Hasil pencarian \"{$searchKeyword}\"" : ($pageSettings['title'] ?? 'Pencarian'),
         'subtitle' => $searchKeyword !== '' ? number_format((int) ($counts['all'] ?? (method_exists($searchResults, 'total') ? $searchResults->total() : collect($searchResults)->count())), 0, ',', '.') . ' hasil ditemukan' : null,
         'breadcrumbs' => [['label' => 'Pencarian']],
@@ -46,11 +46,11 @@
                     <p class="mt-1 line-clamp-2 text-sm text-slate-600">{{ data_get($searchResult, 'excerpt') ?? data_get($searchResult, 'description') ?? \Illuminate\Support\Str::limit(strip_tags((string) data_get($searchResult, 'content')), 160) }}</p>
                 </a>
             @empty
-                @include('themes.starter.components.empty-state', ['emptyMessage' => $searchKeyword !== '' ? 'Tidak ada hasil. Coba kata kunci lain.' : 'Masukkan kata kunci untuk mulai mencari.', 'emptyIcon' => 'search'])
+                @include('themes.dlhk.components.empty-state', ['emptyMessage' => $searchKeyword !== '' ? 'Tidak ada hasil. Coba kata kunci lain.' : 'Masukkan kata kunci untuk mulai mencari.', 'emptyIcon' => 'search'])
             @endforelse
         </div>
         @if(method_exists($searchResults, 'links'))
-            {{ $searchResults->links('themes.starter.components.pagination') }}
+            {{ $searchResults->links('themes.dlhk.components.pagination') }}
         @endif
     </div>
 @endsection

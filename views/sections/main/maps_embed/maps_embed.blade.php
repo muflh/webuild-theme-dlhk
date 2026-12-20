@@ -16,7 +16,7 @@
     <div class="{{ ($inFooter ?? false) ? '' : 'container-page' }} {{ $mapHorizontal ? 'grid items-center gap-10 lg:grid-cols-3' : '' }}">
         @unless($inFooter ?? false)
             <div>
-                @include('themes.starter.components.section-heading', [
+                @include('themes.dlhk.components.section-heading', [
                     'title' => $config['title'] ?? 'Lokasi Kami',
                     'subtitle' => $config['subtitle'] ?? $mapAddress,
                 ])
@@ -26,7 +26,7 @@
             @if($mapSrc)
                 <iframe src="{{ $mapSrc }}" title="Peta lokasi" class="aspect-video w-full rounded-2xl border border-slate-200" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
             @else
-                @include('themes.starter.components.empty-state', ['emptyMessage' => 'Atur URL peta atau alamat instansi.', 'emptyIcon' => 'map-pin'])
+                @include('themes.dlhk.components.empty-state', ['emptyMessage' => 'Atur URL peta atau alamat instansi.', 'emptyIcon' => 'map-pin'])
             @endif
         </div>
     </div>

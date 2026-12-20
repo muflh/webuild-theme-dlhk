@@ -3,7 +3,7 @@
     Variabel: $document (title, description, file_name, file_type, file_size, download_count, view_count, category, created_at),
     $relatedDocuments, $previewFileSize.
 --}}
-@extends('themes.starter.layouts.public')
+@extends('themes.dlhk.layouts.public')
 
 @php
     $documentExt = strtolower(data_get($document, 'file_type') ?: pathinfo((string) data_get($document, 'file_name'), PATHINFO_EXTENSION));
@@ -12,7 +12,7 @@
 @endphp
 
 @section('content')
-    @include('themes.starter.components.page-header', [
+    @include('themes.dlhk.components.page-header', [
         'title' => data_get($document, 'title'),
         'subtitle' => null,
         'breadcrumbs' => [['label' => 'Dokumen', 'url' => route('public.documents.index')], ['label' => \Illuminate\Support\Str::limit(data_get($document, 'title'), 40)]],
@@ -48,7 +48,7 @@
                     @endforeach
                 </dl>
                 <a href="{{ route('public.documents.download', data_get($document, 'id')) }}" class="btn btn-primary mt-6 w-full">
-                    @include('themes.starter.components.icon', ['name' => 'download', 'class' => 'size-4']) Unduh Dokumen
+                    @include('themes.dlhk.components.icon', ['name' => 'download', 'class' => 'size-4']) Unduh Dokumen
                 </a>
             </div>
 
@@ -57,7 +57,7 @@
                     <h2 class="mb-3 font-semibold text-slate-900">Dokumen Terkait</h2>
                     <div class="space-y-3">
                         @foreach($relatedDocuments as $relatedDocument)
-                            @include('themes.starter.components.document-item', ['document' => $relatedDocument, 'docVariant' => 'list'])
+                            @include('themes.dlhk.components.document-item', ['document' => $relatedDocument, 'docVariant' => 'list'])
                         @endforeach
                     </div>
                 </div>

@@ -2,7 +2,7 @@
     Lacak booking (/f/booking/track?code=...).
     Variabel: $code, $booking (booking_code, status, booking_date, visitor_name, party_size, schedule), $searched.
 --}}
-@extends('themes.starter.layouts.public')
+@extends('themes.dlhk.layouts.public')
 
 @php
     $trackCode = $code ?? request('code', '');
@@ -16,7 +16,7 @@
 @endphp
 
 @section('content')
-    @include('themes.starter.components.page-header', ['title' => 'Lacak Booking', 'subtitle' => 'Masukkan kode booking untuk melihat status reservasi.', 'breadcrumbs' => [['label' => 'Reservasi', 'url' => route('public.booking.index')], ['label' => 'Lacak']]])
+    @include('themes.dlhk.components.page-header', ['title' => 'Lacak Booking', 'subtitle' => 'Masukkan kode booking untuk melihat status reservasi.', 'breadcrumbs' => [['label' => 'Reservasi', 'url' => route('public.booking.index')], ['label' => 'Lacak']]])
 
     <div class="container-page max-w-2xl py-10">
         <form method="GET" class="flex gap-2">
@@ -43,12 +43,12 @@
                     <p class="mt-4 rounded-lg bg-slate-50 p-3 text-sm text-slate-600">{{ data_get($booking, 'status_note') }}</p>
                 @endif
                 <a href="{{ route('public.booking.print', data_get($booking, 'booking_code')) }}" target="_blank" class="btn btn-outline mt-6">
-                    @include('themes.starter.components.icon', ['name' => 'printer', 'class' => 'size-4']) Cetak Bukti
+                    @include('themes.dlhk.components.icon', ['name' => 'printer', 'class' => 'size-4']) Cetak Bukti
                 </a>
             </div>
         @elseif(($searched ?? false) || filled($trackCode))
             <div class="mt-8">
-                @include('themes.starter.components.empty-state', ['emptyMessage' => "Booking dengan kode \"{$trackCode}\" tidak ditemukan.", 'emptyIcon' => 'search'])
+                @include('themes.dlhk.components.empty-state', ['emptyMessage' => "Booking dengan kode \"{$trackCode}\" tidak ditemukan.", 'emptyIcon' => 'search'])
             </div>
         @endif
     </div>

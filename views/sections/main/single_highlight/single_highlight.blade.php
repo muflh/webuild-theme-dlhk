@@ -22,12 +22,12 @@
                     @endif
                 </div>
                 <div class="flex flex-col justify-center p-8 sm:p-10">
-                    <span class="badge mb-4 self-start">@include('themes.starter.components.icon', ['name' => 'star', 'class' => 'size-3.5']) Sorotan</span>
+                    <span class="badge mb-4 self-start">@include('themes.dlhk.components.icon', ['name' => 'star', 'class' => 'size-3.5']) Sorotan</span>
                     <h2 class="text-2xl font-bold text-slate-900 sm:text-3xl">{{ $config['custom_title'] ?? data_get($highlightItem, 'title') }}</h2>
                     <p class="mt-4 text-slate-600">{{ $config['custom_description'] ?? (data_get($highlightItem, 'summary') ?? data_get($highlightItem, 'excerpt')) }}</p>
                     <a href="{{ $highlightUrl }}" class="btn btn-primary mt-6 self-start">
                         {{ ! empty($config['button_text']) ? $config['button_text'] : 'Lihat Selengkapnya' }}
-                        @include('themes.starter.components.icon', ['name' => 'arrow-right', 'class' => 'size-4'])
+                        @include('themes.dlhk.components.icon', ['name' => 'arrow-right', 'class' => 'size-4'])
                     </a>
                 </div>
             </div>

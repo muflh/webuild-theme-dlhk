@@ -13,7 +13,7 @@
         @if(filled($embedHtml))
             <div class="overflow-hidden rounded-2xl [&_iframe]:w-full">{!! $embedHtml !!}</div>
         @else
-            @include('themes.starter.components.empty-state', ['emptyMessage' => 'Tempel kode sematan pada pengaturan komponen.', 'emptyIcon' => 'grid'])
+            @include('themes.dlhk.components.empty-state', ['emptyMessage' => 'Tempel kode sematan pada pengaturan komponen.', 'emptyIcon' => 'grid'])
         @endif
     </div>
 </section>

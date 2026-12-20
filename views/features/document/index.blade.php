@@ -4,7 +4,7 @@
     Pengaturan halaman (grup "dokumen"): title, subtitle, default_variant (foldering|grid|list),
     show_variant_switcher, show_category_filter, show_year_filter.
 --}}
-@extends('themes.starter.layouts.public')
+@extends('themes.dlhk.layouts.public')
 
 @php
     $docIndexTitle = $pageSettings['title'] ?? data_get($feature ?? null, 'name', 'Dokumen Publik');
@@ -16,7 +16,7 @@
 @endphp
 
 @section('content')
-    @include('themes.starter.components.page-header', [
+    @include('themes.dlhk.components.page-header', [
         'title' => $docIndexTitle,
         'subtitle' => $pageSettings['subtitle'] ?? data_get($feature ?? null, 'description'),
         'breadcrumbs' => [['label' => $docIndexTitle]],
@@ -45,7 +45,7 @@
                         @endforeach
                     </select>
                 @endif
-                <button type="submit" class="btn btn-primary">@include('themes.starter.components.icon', ['name' => 'search', 'class' => 'size-4'])<span class="sr-only">Terapkan</span></button>
+                <button type="submit" class="btn btn-primary">@include('themes.dlhk.components.icon', ['name' => 'search', 'class' => 'size-4'])<span class="sr-only">Terapkan</span></button>
             </div>
         </form>
 
@@ -56,7 +56,7 @@
                         <a href="{{ url()->current() . '?' . http_build_query(array_merge($docLayoutQuery, ['layout' => $docLayoutKey])) }}"
                            class="btn btn-sm {{ $docLayout === $docLayoutKey ? 'btn-primary' : 'btn-ghost' }}"
                            aria-current="{{ $docLayout === $docLayoutKey ? 'page' : 'false' }}">
-                            @include('themes.starter.components.icon', ['name' => $docLayoutIcon, 'class' => 'size-4'])
+                            @include('themes.dlhk.components.icon', ['name' => $docLayoutIcon, 'class' => 'size-4'])
                             {{ $docLayoutLabel }}
                         </a>
                     @endforeach
@@ -65,7 +65,7 @@
         @endif
 
         @if(count($contents ?? []) === 0)
-            @include('themes.starter.components.empty-state', ['emptyMessage' => 'Dokumen tidak ditemukan.', 'emptyIcon' => 'file'])
+            @include('themes.dlhk.components.empty-state', ['emptyMessage' => 'Dokumen tidak ditemukan.', 'emptyIcon' => 'file'])
         @else
             @if($docLayout === 'foldering')
                 {{-- Folder: dokumen dikelompokkan per kategori --}}
@@ -73,14 +73,14 @@
                     @foreach(collect($contents->items())->groupBy(fn ($doc) => data_get($doc, 'category.name') ?? 'Tanpa Kategori') as $docFolder => $docFolderItems)
                         <details class="card group" @if($loop->first) open @endif>
                             <summary class="flex cursor-pointer items-center gap-3 p-4 font-semibold text-slate-900">
-                                @include('themes.starter.components.icon', ['name' => 'folder', 'class' => 'size-5 text-primary'])
+                                @include('themes.dlhk.components.icon', ['name' => 'folder', 'class' => 'size-5 text-primary'])
                                 <span class="flex-1">{{ $docFolder }}</span>
                                 <span class="badge badge-muted">{{ $docFolderItems->count() }}</span>
-                                @include('themes.starter.components.icon', ['name' => 'chevron-down', 'class' => 'size-4 transition group-open:rotate-180'])
+                                @include('themes.dlhk.components.icon', ['name' => 'chevron-down', 'class' => 'size-4 transition group-open:rotate-180'])
                             </summary>
                             <div class="grid gap-3 border-t border-slate-100 p-4">
                                 @foreach($docFolderItems as $docItem)
-                                    @include('themes.starter.components.document-item', ['document' => $docItem, 'docVariant' => 'list'])
+                                    @include('themes.dlhk.components.document-item', ['document' => $docItem, 'docVariant' => 'list'])
                                 @endforeach
                             </div>
                         </details>
@@ -89,12 +89,12 @@
             @else
                 <div class="grid gap-4 {{ $docLayout === 'grid' ? 'sm:grid-cols-2 lg:grid-cols-3' : '' }}">
                     @foreach($contents as $docItem)
-                        @include('themes.starter.components.document-item', ['document' => $docItem, 'docVariant' => $docLayout])
+                        @include('themes.dlhk.components.document-item', ['document' => $docItem, 'docVariant' => $docLayout])
                     @endforeach
                 </div>
             @endif
             @if(method_exists($contents, 'links'))
-                {{ $contents->links('themes.starter.components.pagination') }}
+                {{ $contents->links('themes.dlhk.components.pagination') }}
             @endif
         @endif
     </div>

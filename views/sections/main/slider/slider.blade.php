@@ -42,7 +42,7 @@
     @endif
     <div class="{{ $sliderFull ? '' : 'container-page' }}">
         @if($slides->isEmpty())
-            @include('themes.starter.components.empty-state', ['emptyMessage' => 'Belum ada slider yang aktif.', 'emptyIcon' => 'image'])
+            @include('themes.dlhk.components.empty-state', ['emptyMessage' => 'Belum ada slider yang aktif.', 'emptyIcon' => 'image'])
         @else
             <div class="relative overflow-hidden bg-slate-900 {{ $sliderFull ? '' : 'rounded-2xl' }} {{ $sliderAspect }}" data-slider data-interval="{{ $sliderInterval }}" aria-roledescription="carousel">
                 @foreach($slides as $slide)
@@ -70,10 +70,10 @@
 
                 @if($slides->count() > 1)
                     <button type="button" data-slider-prev class="absolute left-3 top-1/2 hidden size-10 sm:flex -translate-y-1/2 items-center justify-center rounded-full bg-white/20 text-white backdrop-blur hover:bg-white/40" aria-label="Slide sebelumnya">
-                        @include('themes.starter.components.icon', ['name' => 'chevron-left', 'class' => 'size-5'])
+                        @include('themes.dlhk.components.icon', ['name' => 'chevron-left', 'class' => 'size-5'])
                     </button>
                     <button type="button" data-slider-next class="absolute right-3 top-1/2 hidden size-10 sm:flex -translate-y-1/2 items-center justify-center rounded-full bg-white/20 text-white backdrop-blur hover:bg-white/40" aria-label="Slide berikutnya">
-                        @include('themes.starter.components.icon', ['name' => 'chevron-right', 'class' => 'size-5'])
+                        @include('themes.dlhk.components.icon', ['name' => 'chevron-right', 'class' => 'size-5'])
                     </button>
                     <div class="absolute bottom-4 right-6 flex gap-1.5">
                         @foreach($slides as $slide)

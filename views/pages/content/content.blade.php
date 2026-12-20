@@ -3,7 +3,7 @@
     Variabel: $content (title, content, excerpt, featured_image_url, published_at, author_display_name, categories, tags, views_count),
     $relatedContents, $popularContents, $comments.
 --}}
-@extends('themes.starter.layouts.public')
+@extends('themes.dlhk.layouts.public')
 
 @php
     $detailType = data_get($content, 'type');
@@ -19,7 +19,7 @@
     <article class="container-page py-10">
         <nav aria-label="Breadcrumb" class="mb-6 flex flex-wrap items-center gap-1.5 text-sm text-slate-500">
             <a href="{{ route('home') }}" class="hover:text-primary">Beranda</a>
-            @include('themes.starter.components.icon', ['name' => 'chevron-right', 'class' => 'size-3.5 text-slate-400'])
+            @include('themes.dlhk.components.icon', ['name' => 'chevron-right', 'class' => 'size-3.5 text-slate-400'])
             <a href="{{ $detailIndexUrl }}" class="hover:text-primary">{{ $detailIndexLabel }}</a>
         </nav>
 
@@ -33,13 +33,13 @@
                 <h1 class="text-3xl font-bold leading-tight tracking-tight text-slate-900 sm:text-4xl">{{ data_get($content, 'title') }}</h1>
                 <div class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-slate-500">
                     @if(data_get($content, 'author_display_name'))
-                        <span class="flex items-center gap-1.5">@include('themes.starter.components.icon', ['name' => 'user', 'class' => 'size-4']) {{ data_get($content, 'author_display_name') }}</span>
+                        <span class="flex items-center gap-1.5">@include('themes.dlhk.components.icon', ['name' => 'user', 'class' => 'size-4']) {{ data_get($content, 'author_display_name') }}</span>
                     @endif
                     @if($detailDate)
-                        <span class="flex items-center gap-1.5">@include('themes.starter.components.icon', ['name' => 'calendar', 'class' => 'size-4']) {{ $detailDate->translatedFormat('l, d F Y') }}</span>
+                        <span class="flex items-center gap-1.5">@include('themes.dlhk.components.icon', ['name' => 'calendar', 'class' => 'size-4']) {{ $detailDate->translatedFormat('l, d F Y') }}</span>
                     @endif
                     @if(! is_null(data_get($content, 'views_count')))
-                        <span class="flex items-center gap-1.5">@include('themes.starter.components.icon', ['name' => 'eye', 'class' => 'size-4']) {{ number_format((int) data_get($content, 'views_count'), 0, ',', '.') }} kali dibaca</span>
+                        <span class="flex items-center gap-1.5">@include('themes.dlhk.components.icon', ['name' => 'eye', 'class' => 'size-4']) {{ number_format((int) data_get($content, 'views_count'), 0, ',', '.') }} kali dibaca</span>
                     @endif
                 </div>
 
@@ -64,7 +64,7 @@
                     <a href="https://twitter.com/intent/tweet?url={{ urlencode(url()->current()) }}" target="_blank" rel="noopener" class="btn btn-sm btn-ghost">X</a>
                 </div>
 
-                @include('themes.starter.components.comments', ['config' => [], 'commentable' => $content, 'commentableType' => 'content'])
+                @include('themes.dlhk.components.comments', ['config' => [], 'commentable' => $content, 'commentableType' => 'content'])
             </div>
 
             <aside class="space-y-6">
@@ -74,7 +74,7 @@
                             <h2 class="mb-4 font-semibold text-slate-900">{{ $asideTitle }}</h2>
                             <div class="space-y-4">
                                 @foreach(collect($asideItems)->take(5) as $asideItem)
-                                    @include('themes.starter.components.content-card', ['item' => $asideItem, 'cardVariant' => 'compact', 'cardType' => $detailType])
+                                    @include('themes.dlhk.components.content-card', ['item' => $asideItem, 'cardVariant' => 'compact', 'cardType' => $detailType])
                                 @endforeach
                             </div>
                         </div>

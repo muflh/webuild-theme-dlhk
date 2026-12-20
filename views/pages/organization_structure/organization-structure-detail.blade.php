@@ -1,14 +1,14 @@
 {{--
     Detail jabatan. Variabel: $structure (position_name, description, activeHolders|holders, parent, children).
 --}}
-@extends('themes.starter.layouts.public')
+@extends('themes.dlhk.layouts.public')
 
 @php
     $detailHolders = collect(data_get($structure, 'activeHolders') ?? data_get($structure, 'holders') ?? []);
 @endphp
 
 @section('content')
-    @include('themes.starter.components.page-header', [
+    @include('themes.dlhk.components.page-header', [
         'title' => data_get($structure, 'position_name'),
         'subtitle' => data_get($structure, 'parent.position_name') ? 'Di bawah ' . data_get($structure, 'parent.position_name') : null,
         'breadcrumbs' => [['label' => 'Struktur Organisasi', 'url' => route('public.organization-structures.index')], ['label' => data_get($structure, 'position_name')]],

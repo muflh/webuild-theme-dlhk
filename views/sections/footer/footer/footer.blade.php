@@ -24,16 +24,16 @@
     @endif
     <ul class="space-y-2.5">
         @if($footerAddress)
-            <li class="flex gap-2.5">@include('themes.starter.components.icon', ['name' => 'map-pin', 'class' => 'mt-0.5 size-4 text-primary']) <span>{{ $footerAddress }}</span></li>
+            <li class="flex gap-2.5">@include('themes.dlhk.components.icon', ['name' => 'map-pin', 'class' => 'mt-0.5 size-4 text-primary']) <span>{{ $footerAddress }}</span></li>
         @endif
         @if(data_get($profile ?? null, 'phone'))
-            <li class="flex gap-2.5">@include('themes.starter.components.icon', ['name' => 'phone', 'class' => 'mt-0.5 size-4 text-primary']) <a href="tel:{{ preg_replace('/[^0-9+]/', '', data_get($profile, 'phone')) }}" class="hover:text-white">{{ data_get($profile, 'phone') }}</a></li>
+            <li class="flex gap-2.5">@include('themes.dlhk.components.icon', ['name' => 'phone', 'class' => 'mt-0.5 size-4 text-primary']) <a href="tel:{{ preg_replace('/[^0-9+]/', '', data_get($profile, 'phone')) }}" class="hover:text-white">{{ data_get($profile, 'phone') }}</a></li>
         @endif
         @if(data_get($profile ?? null, 'email'))
-            <li class="flex gap-2.5">@include('themes.starter.components.icon', ['name' => 'mail', 'class' => 'mt-0.5 size-4 text-primary']) <a href="mailto:{{ data_get($profile, 'email') }}" class="hover:text-white">{{ data_get($profile, 'email') }}</a></li>
+            <li class="flex gap-2.5">@include('themes.dlhk.components.icon', ['name' => 'mail', 'class' => 'mt-0.5 size-4 text-primary']) <a href="mailto:{{ data_get($profile, 'email') }}" class="hover:text-white">{{ data_get($profile, 'email') }}</a></li>
         @endif
     </ul>
-    @include('themes.starter.components.social-links', ['socialExtra' => [], 'socialDark' => true])
+    @include('themes.dlhk.components.social-links', ['socialExtra' => [], 'socialDark' => true])
     @if($footerContactUrl)
         <a href="{{ $footerContactUrl }}" class="btn btn-primary btn-sm">Hubungi Kami</a>
     @endif

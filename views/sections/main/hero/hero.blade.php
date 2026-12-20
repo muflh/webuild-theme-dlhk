@@ -87,7 +87,7 @@
             @if($heroShowSearch)
                 <form action="{{ route('public.search') }}" method="GET" role="search" class="mt-8 flex max-w-xl gap-2 {{ $heroAlign === 'center' ? 'mx-auto' : ($heroAlign === 'right' ? 'ml-auto' : '') }}">
                     <input type="search" name="q" placeholder="{{ $config['search_placeholder'] ?? 'Cari layanan atau informasi...' }}" class="form-input flex-1 py-3 {{ $heroDark ? 'border-0' : '' }}" aria-label="Cari">
-                    <button type="submit" class="btn {{ $heroDark ? 'btn-light' : 'btn-primary' }}">@include('themes.starter.components.icon', ['name' => 'search', 'class' => 'size-4']) Cari</button>
+                    <button type="submit" class="btn {{ $heroDark ? 'btn-light' : 'btn-primary' }}">@include('themes.dlhk.components.icon', ['name' => 'search', 'class' => 'size-4']) Cari</button>
                 </form>
             @endif
 
@@ -96,7 +96,7 @@
                     @if(! empty($config['primary_button_text']) || ! array_key_exists('primary_button_text', $config))
                         <a href="{{ $config['primary_button_url'] ?? route('public.news.index') }}" class="btn btn-lg {{ $heroDark ? 'btn-light' : 'btn-primary' }}">
                             {{ $config['primary_button_text'] ?? 'Jelajahi Informasi' }}
-                            @include('themes.starter.components.icon', ['name' => 'arrow-right', 'class' => 'size-4'])
+                            @include('themes.dlhk.components.icon', ['name' => 'arrow-right', 'class' => 'size-4'])
                         </a>
                     @endif
                     @if(! empty($config['secondary_button_text']) || ! array_key_exists('secondary_button_text', $config))

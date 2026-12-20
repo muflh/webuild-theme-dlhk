@@ -10,9 +10,9 @@
     <section class="section" data-section-type="document_reference">
         <div class="container-page">
             @if(filled($config['title'] ?? null))
-                @include('themes.starter.components.section-heading', ['title' => $config['title'], 'subtitle' => null])
+                @include('themes.dlhk.components.section-heading', ['title' => $config['title'], 'subtitle' => null])
             @endif
-            @include('themes.starter.components.document-item', ['document' => $refDocument, 'docVariant' => 'list'])
+            @include('themes.dlhk.components.document-item', ['document' => $refDocument, 'docVariant' => 'list'])
             @if(filled(data_get($refDocument, 'description')))
                 <p class="mt-3 text-sm leading-relaxed text-slate-600">{{ strip_tags((string) data_get($refDocument, 'description')) }}</p>
             @endif

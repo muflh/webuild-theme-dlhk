@@ -3,7 +3,7 @@
     Variabel: $schedules (id, name|title, description), $pageSettings (title, subtitle).
     Field dikirim ke public.booking.store sesuai StoreBookingRequest.
 --}}
-@extends('themes.starter.layouts.public')
+@extends('themes.dlhk.layouts.public')
 
 @php
     $bookingSchedules = collect($schedules ?? $services ?? []);
@@ -13,12 +13,12 @@
 @endphp
 
 @section('content')
-    @include('themes.starter.components.page-header', ['title' => $bookingTitle, 'subtitle' => $pageSettings['subtitle'] ?? 'Isi formulir untuk menjadwalkan kunjungan Anda.', 'breadcrumbs' => [['label' => $bookingTitle]]])
+    @include('themes.dlhk.components.page-header', ['title' => $bookingTitle, 'subtitle' => $pageSettings['subtitle'] ?? 'Isi formulir untuk menjadwalkan kunjungan Anda.', 'breadcrumbs' => [['label' => $bookingTitle]]])
 
     <div class="container-page grid gap-10 py-10 lg:grid-cols-3">
         <form action="{{ route('public.booking.store') }}" method="POST" class="card space-y-5 p-6 sm:p-8 lg:col-span-2">
             @csrf
-            @include('themes.starter.components.flash')
+            @include('themes.dlhk.components.flash')
 
             <fieldset>
                 <legend class="form-label">Pilih layanan / jadwal</legend>

@@ -21,14 +21,14 @@
 @endphp
 <section class="section section-muted" data-section-type="profile_video">
     <div class="container-page {{ $videoHorizontal ? 'grid items-center gap-10 lg:grid-cols-2' : '' }}">
-        @include('themes.starter.components.section-heading', ['title' => $videoTitle, 'subtitle' => $videoSubtitle, 'headingAlign' => $videoHorizontal ? 'left' : 'center'])
+        @include('themes.dlhk.components.section-heading', ['title' => $videoTitle, 'subtitle' => $videoSubtitle, 'headingAlign' => $videoHorizontal ? 'left' : 'center'])
         <div class="{{ $videoHorizontal ? '' : 'mx-auto max-w-4xl' }}">
             @if($videoUrl)
                 <div class="{{ $videoAspect }} overflow-hidden rounded-2xl bg-slate-900 shadow-lg">
                     <iframe src="{{ $videoUrl }}" title="{{ $videoTitle }}" class="size-full" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
                 </div>
             @else
-                @include('themes.starter.components.empty-state', ['emptyMessage' => 'Atur URL video pada pengaturan komponen.', 'emptyIcon' => 'play'])
+                @include('themes.dlhk.components.empty-state', ['emptyMessage' => 'Atur URL video pada pengaturan komponen.', 'emptyIcon' => 'play'])
             @endif
         </div>
     </div>

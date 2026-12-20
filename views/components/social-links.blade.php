@@ -19,7 +19,7 @@
         @foreach($socialItems as $social)
             <a href="{{ $social['url'] }}" target="_blank" rel="noopener" aria-label="{{ $social['label'] }}" title="{{ $social['label'] }}"
                class="flex size-9 items-center justify-center rounded-full transition {{ ($socialDark ?? false) ? 'bg-white/10 text-slate-300 hover:bg-primary hover:text-white' : 'bg-slate-100 text-slate-600 hover:bg-primary hover:text-white' }}">
-                @include('themes.starter.components.icon', ['name' => $social['platform'] === 'website' ? 'globe' : $social['platform'], 'class' => 'size-4'])
+                @include('themes.dlhk.components.icon', ['name' => $social['platform'] === 'website' ? 'globe' : $social['platform'], 'class' => 'size-4'])
             </a>
         @endforeach
     </div>

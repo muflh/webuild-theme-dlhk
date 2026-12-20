@@ -29,7 +29,7 @@
         @foreach($quickLinks as $quickLink)
             <li>
                 <a href="{{ data_get($quickLink, 'url', '#') }}" target="{{ data_get($quickLink, 'target', '_self') }}" class="inline-flex items-center gap-1.5 transition {{ ($inFooter ?? false) ? 'hover:text-white' : 'text-slate-600 hover:text-primary' }}">
-                    @include('themes.starter.components.icon', ['name' => 'chevron-right', 'class' => 'size-3.5'])
+                    @include('themes.dlhk.components.icon', ['name' => 'chevron-right', 'class' => 'size-3.5'])
                     {{ data_get($quickLink, 'label') }}
                 </a>
             </li>

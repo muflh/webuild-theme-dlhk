@@ -2,7 +2,7 @@
     Halaman statis (/p/{slug}). Variabel: $page (title, excerpt, content, featured_image_url, sections, comments_enabled).
     Juga dipakai core untuk beranda buatan page builder ($is_homepage): tanpa breadcrumb dan judul halaman.
 --}}
-@extends('themes.starter.layouts.public')
+@extends('themes.dlhk.layouts.public')
 
 @php
     $staticPage = $page ?? $content ?? null;
@@ -12,7 +12,7 @@
 
 @section('content')
     @unless($staticIsHomepage)
-        @include('themes.starter.components.page-header', [
+        @include('themes.dlhk.components.page-header', [
             'title' => data_get($staticPage, 'title', 'Halaman'),
             'subtitle' => data_get($staticPage, 'excerpt'),
             'breadcrumbs' => [['label' => data_get($staticPage, 'title', 'Halaman')]],
@@ -20,7 +20,7 @@
     @endunless
 
     @if($staticHasSections)
-        @include('themes.starter.components.page-builder', ['page' => $staticPage, 'is_homepage' => $staticIsHomepage])
+        @include('themes.dlhk.components.page-builder', ['page' => $staticPage, 'is_homepage' => $staticIsHomepage])
     @endif
 
     @if(! $staticHasSections || data_get($staticPage, 'comments_enabled'))
@@ -33,7 +33,7 @@
                     <div class="prose-content">{!! data_get($staticPage, 'content') !!}</div>
                 @endif
                 @if(data_get($staticPage, 'comments_enabled'))
-                    @include('themes.starter.components.comments', ['config' => [], 'commentable' => $staticPage, 'commentableType' => 'page'])
+                    @include('themes.dlhk.components.comments', ['config' => [], 'commentable' => $staticPage, 'commentableType' => 'page'])
                 @endif
             </div>
         </div>

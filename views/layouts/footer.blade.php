@@ -19,16 +19,16 @@
             @foreach($footerColumns as $area)
                 <div class="space-y-6">
                     @foreach($layoutSections->get($area, collect()) as $footerSection)
-                        @include('themes.starter.components.render-section', ['sectionItem' => $footerSection, 'area' => 'footer', 'section' => $footerSection])
+                        @include('themes.dlhk.components.render-section', ['sectionItem' => $footerSection, 'area' => 'footer', 'section' => $footerSection])
                     @endforeach
                 </div>
             @endforeach
         @else
             <div class="md:col-span-2">
-                @include('themes.starter.sections.footer.footer.footer', ['config' => $footerConfig, 'inFooter' => true])
+                @include('themes.dlhk.sections.footer.footer.footer', ['config' => $footerConfig, 'inFooter' => true])
             </div>
             <div>
-                @include('themes.starter.sections.footer.quick_links.quick_links', ['config' => [], 'inFooter' => true])
+                @include('themes.dlhk.sections.footer.quick_links.quick_links', ['config' => [], 'inFooter' => true])
             </div>
         @endif
     </div>

@@ -10,7 +10,7 @@
         @if(data_get($dynamicItem, 'thumbnail_url'))
             <img src="{{ data_get($dynamicItem, 'thumbnail_url') }}" alt="" class="size-full object-cover" loading="lazy">
         @else
-            <span class="flex size-full items-center justify-center text-slate-300">@include('themes.starter.components.icon', ['name' => 'layers', 'class' => 'size-10'])</span>
+            <span class="flex size-full items-center justify-center text-slate-300">@include('themes.dlhk.components.icon', ['name' => 'layers', 'class' => 'size-10'])</span>
         @endif
     </div>
     <div class="p-5">

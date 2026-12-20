@@ -1,7 +1,7 @@
 {{--
     Detail agenda. Variabel: $agenda (title, description, location, start_at, end_at, organizer, official_name, official_position).
 --}}
-@extends('themes.starter.layouts.public')
+@extends('themes.dlhk.layouts.public')
 
 @php
     $showStart = data_get($agenda, 'start_at') ? \Illuminate\Support\Carbon::parse(data_get($agenda, 'start_at'))->locale('id') : null;
@@ -15,7 +15,7 @@
 @endphp
 
 @section('content')
-    @include('themes.starter.components.page-header', [
+    @include('themes.dlhk.components.page-header', [
         'title' => data_get($agenda, 'title'),
         'subtitle' => null,
         'breadcrumbs' => [['label' => 'Agenda', 'url' => route('public.agenda.index')], ['label' => 'Detail']],
@@ -33,7 +33,7 @@
             ] as [$metaIcon, $metaLabel, $metaValue])
                 @if(filled($metaValue))
                     <div class="flex gap-3">
-                        <span class="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">@include('themes.starter.components.icon', ['name' => $metaIcon, 'class' => 'size-4'])</span>
+                        <span class="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">@include('themes.dlhk.components.icon', ['name' => $metaIcon, 'class' => 'size-4'])</span>
                         <div>
                             <p class="text-xs text-slate-500">{{ $metaLabel }}</p>
                             <p class="font-medium text-slate-900">{{ $metaValue }}</p>

@@ -37,7 +37,7 @@
 
             @if($showAddressLine)
                 <div class="flex items-start gap-2.5 pt-1 text-sm text-slate-600 leading-relaxed max-w-3xl">
-                    @include('themes.starter.components.icon', ['name' => 'map-pin', 'class' => 'size-4 text-primary mt-1'])
+                    @include('themes.dlhk.components.icon', ['name' => 'map-pin', 'class' => 'size-4 text-primary mt-1'])
                     <span>{{ $profileData['full_address'] }}</span>
                 </div>
             @endif
@@ -47,7 +47,7 @@
             <div class="{{ !$isColumnMode ? 'lg:col-span-4 lg:flex lg:justify-end' : '' }}">
                 <a href="{{ $safeButtonUrl }}" class="group btn btn-primary btn-sm transition-transform duration-150 hover:-translate-y-0.5 active:translate-y-0">
                     <span>{{ $buttonText }}</span>
-                    @include('themes.starter.components.icon', ['name' => 'arrow-right', 'class' => 'size-4 transition-transform duration-150 group-hover:translate-x-0.5'])
+                    @include('themes.dlhk.components.icon', ['name' => 'arrow-right', 'class' => 'size-4 transition-transform duration-150 group-hover:translate-x-0.5'])
                 </a>
             </div>
         @endif

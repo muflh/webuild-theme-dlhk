@@ -1,6 +1,6 @@
 {
-    "name": "webuild/theme-starter",
-    "description": "Tema portal publik Starter untuk Webuild",
+    "name": "webuild/theme-dlhk",
+    "description": "Tema portal publik DLHK untuk Webuild",
     "type": "library",
     "license": "MIT",
     "require": {
@@ -9,13 +9,13 @@
     },
     "autoload": {
         "psr-4": {
-            "Webuild\\Themes\\Starter\\": "src/"
+            "Webuild\\Themes\\Dlhk\\": "src/"
         }
     },
     "extra": {
         "laravel": {
             "providers": [
-                "Webuild\\Themes\\Starter\\ThemeServiceProvider"
+                "Webuild\\Themes\\Dlhk\\ThemeServiceProvider"
             ]
         }
     }

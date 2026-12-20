@@ -39,7 +39,7 @@
                 <img src="{{ $itemImage }}" alt="{{ data_get($item, 'title') }}" loading="lazy" class="size-full object-cover transition duration-300 group-hover:scale-105">
             @else
                 <span class="flex size-full items-center justify-center text-slate-300">
-                    @include('themes.starter.components.icon', ['name' => 'image', 'class' => 'size-10'])
+                    @include('themes.dlhk.components.icon', ['name' => 'image', 'class' => 'size-10'])
                 </span>
             @endif
         </a>
@@ -50,7 +50,7 @@
                 @endif
                 @if($itemDate)
                     <span class="inline-flex items-center gap-1">
-                        @include('themes.starter.components.icon', ['name' => 'calendar', 'class' => 'size-3.5'])
+                        @include('themes.dlhk.components.icon', ['name' => 'calendar', 'class' => 'size-3.5'])
                         {{ $itemDate->translatedFormat('d M Y') }}
                     </span>
                 @endif
@@ -63,7 +63,7 @@
             @endif
             <a href="{{ $itemUrl }}" class="link mt-auto inline-flex items-center gap-1 pt-4 text-sm">
                 Baca selengkapnya
-                @include('themes.starter.components.icon', ['name' => 'arrow-right', 'class' => 'size-4'])
+                @include('themes.dlhk.components.icon', ['name' => 'arrow-right', 'class' => 'size-4'])
             </a>
         </div>
     </article>
