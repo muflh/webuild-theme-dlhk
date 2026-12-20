@@ -13,12 +13,23 @@
         ]))
         ->filter(fn ($link) => filled($link['url']))
         ->values();
+
+    $socialGridColumns = max(0, min(6, (int) ($socialColumns ?? 0)));
+    $socialGridClass = match ($socialGridColumns) {
+        1 => 'grid-cols-1',
+        2 => 'grid-cols-2',
+        3 => 'grid-cols-3',
+        4 => 'grid-cols-4',
+        5 => 'grid-cols-5',
+        6 => 'grid-cols-6',
+        default => '',
+    };
 @endphp
 @if($socialItems->isNotEmpty())
-    <div class="flex flex-wrap gap-2">
+    <div class="{{ $socialGridColumns > 0 ? 'grid gap-2 ' . $socialGridClass : 'flex flex-wrap gap-2' }}">
         @foreach($socialItems as $social)
-            <a href="{{ $social['url'] }}" target="_blank" rel="noopener" aria-label="{{ $social['label'] }}" title="{{ $social['label'] }}"
-               class="flex size-9 items-center justify-center rounded-full transition {{ ($socialDark ?? false) ? 'bg-white/10 text-slate-300 hover:bg-primary hover:text-white' : 'bg-slate-100 text-slate-600 hover:bg-primary hover:text-white' }}">
+            <a href="{{ $social['url'] }}" target="_blank" rel="noopener noreferrer" aria-label="{{ $social['label'] }}" title="{{ $social['label'] }}"
+               class="flex size-10 items-center justify-center rounded-full border transition-colors {{ ($socialDark ?? false) ? 'border-on-secondary/20 bg-on-secondary/5 text-on-secondary hover:border-accent hover:bg-accent hover:text-on-accent' : 'border-slate-200 bg-slate-50 text-slate-600 hover:border-primary hover:bg-primary hover:text-on-primary' }}">
                 @include('themes.dlhk.components.icon', ['name' => $social['platform'] === 'website' ? 'globe' : $social['platform'], 'class' => 'size-4'])
             </a>
         @endforeach

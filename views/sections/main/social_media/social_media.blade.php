@@ -6,10 +6,18 @@
     $socialIncludeProfile = (bool) ($config['include_organization_profile'] ?? true);
 @endphp
 @if($inFooter ?? false)
-    <div>
-        <h2 class="mb-4 text-sm font-semibold uppercase tracking-wider text-white">{{ $config['title'] ?? 'Ikuti Kami' }}</h2>
-        @include('themes.dlhk.components.social-links', ['profile' => $socialIncludeProfile ? ($profile ?? null) : null, 'socialExtra' => $config['links'] ?? [], 'socialDark' => true])
-    </div>
+    @php
+        $socialExtraLinks = collect($config['links'] ?? [])->filter(fn ($link) => filled(data_get($link, 'url')));
+        $socialProfileKeys = ['instagram_url', 'facebook_url', 'twitter_url', 'youtube_url', 'website_url'];
+        $socialProfileFilled = $socialIncludeProfile && collect($socialProfileKeys)->contains(fn ($key) => filled(data_get($profile ?? null, $key)));
+        $hasFooterSocial = $socialProfileFilled || $socialExtraLinks->isNotEmpty();
+    @endphp
+    @if($hasFooterSocial)
+        <div>
+            <h2 class="mb-4 text-sm font-semibold uppercase tracking-wider text-on-secondary">{{ trim((string) ($config['title'] ?? '')) ?: 'Ikuti Kami' }}</h2>
+            @include('themes.dlhk.components.social-links', ['profile' => $socialIncludeProfile ? ($profile ?? null) : null, 'socialExtra' => $config['links'] ?? [], 'socialDark' => true, 'socialColumns' => (int) ($config['columns'] ?? 4)])
+        </div>
+    @endif
 @else
     <section class="section section-muted" data-section-type="social_media">
         <div class="container-page text-center">

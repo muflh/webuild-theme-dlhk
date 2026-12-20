@@ -12,17 +12,19 @@
     $contactTitle = $config['title'] ?? 'Hubungi Kami';
 @endphp
 @if($inFooter ?? false)
-    <div>
-        <h2 class="mb-4 text-sm font-semibold uppercase tracking-wider text-white">{{ $contactTitle }}</h2>
-        <ul class="space-y-3">
-            @foreach($contactItems as $contactItem)
-                <li class="flex gap-2.5">
-                    @include('themes.dlhk.components.icon', ['name' => $contactItem['icon'], 'class' => 'mt-0.5 size-4 text-primary'])
-                    <a href="{{ $contactItem['href'] }}" class="hover:text-white">{{ $contactItem['value'] }}</a>
-                </li>
-            @endforeach
-        </ul>
-    </div>
+    @if($contactItems->isNotEmpty())
+        <div>
+            <h2 class="mb-4 text-sm font-semibold uppercase tracking-wider text-on-secondary">{{ $contactTitle }}</h2>
+            <ul class="space-y-3">
+                @foreach($contactItems as $contactItem)
+                    <li class="flex gap-2.5">
+                        @include('themes.dlhk.components.icon', ['name' => $contactItem['icon'], 'class' => 'mt-0.5 size-4'])
+                        <a href="{{ $contactItem['href'] }}" class="break-words hover:underline" @if($contactItem['icon'] === 'map-pin') target="_blank" rel="noopener noreferrer" @endif>{{ $contactItem['value'] }}</a>
+                    </li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
 @else
     <section class="section" data-section-type="contact" id="kontak">
         <div class="container-page">

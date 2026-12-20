@@ -13,17 +13,17 @@
     "settings_schema": {
         "primary_color": {
             "type": "color",
-            "default": "#2563eb",
+            "default": "#15803d",
             "label": "Warna Utama"
         },
         "secondary_color": {
             "type": "color",
-            "default": "#1e40af",
+            "default": "#071f13",
             "label": "Warna Sekunder"
         },
         "accent_color": {
             "type": "color",
-            "default": "#0ea5e9",
+            "default": "#a3e635",
             "label": "Warna Aksen"
         }
     },
@@ -217,6 +217,11 @@
                 "type": "text",
                 "label": "Teks pencarian",
                 "default": "Cari informasi..."
+            },
+            "button_text": {
+                "type": "text",
+                "label": "Teks tombol cari (kosongkan untuk ikon saja)",
+                "default": ""
             }
         },
         "header_button": {
@@ -230,6 +235,15 @@
                 "label": "Tautan tombol",
                 "default": "/f/guestbook"
             },
+            "target": {
+                "type": "select",
+                "label": "Buka tautan",
+                "default": "_self",
+                "options": {
+                    "_self": "Tab yang sama",
+                    "_blank": "Tab baru"
+                }
+            },
             "button_variant": {
                 "type": "select",
                 "label": "Variant tombol",
@@ -238,6 +252,29 @@
                     "primary": "Utama",
                     "secondary": "Sekunder",
                     "outline": "Outline"
+                }
+            },
+            "button_size": {
+                "type": "select",
+                "label": "Ukuran tombol",
+                "default": "sm",
+                "options": {
+                    "sm": "Kecil",
+                    "md": "Sedang"
+                }
+            },
+            "icon": {
+                "type": "select",
+                "label": "Ikon tombol",
+                "default": "none",
+                "options": {
+                    "none": "Tanpa ikon",
+                    "arrow-right": "Panah kanan",
+                    "external-link": "Tautan eksternal",
+                    "phone": "Telepon",
+                    "mail": "Email",
+                    "user": "Pengguna",
+                    "sparkles": "Kilau"
                 }
             }
         },

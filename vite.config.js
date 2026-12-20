@@ -2,6 +2,7 @@ import { defineConfig } from 'vite';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
+    base: './',
     plugins: [tailwindcss()],
     build: {
         cssMinify: true,
@@ -14,7 +15,11 @@ export default defineConfig({
             },
             output: {
                 entryFileNames: 'theme.js',
-                assetFileNames: (asset) => asset.name?.endsWith('.css') ? 'theme.css' : '[name][extname]',
+                assetFileNames: (asset) => {
+                    const name = asset.names?.[0] ?? asset.name ?? '';
+
+                    return name.endsWith('.css') ? 'theme.css' : 'assets/[name]-[hash][extname]';
+                },
             },
         },
     },

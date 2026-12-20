@@ -19,6 +19,81 @@ document.addEventListener('click', (event) => {
     });
 });
 
+// Menu ponsel: tombol [data-menu-toggle="id-menu"] mengontrol panel menu.
+const mobileMenuToggles = [...document.querySelectorAll('[data-menu-toggle]')];
+
+const setMobileMenu = (toggle, open) => {
+    const target = document.getElementById(toggle.dataset.menuToggle);
+    if (!target) return;
+
+    target.classList.toggle('hidden', !open);
+    toggle.setAttribute('aria-expanded', String(open));
+
+    const labelOpen = toggle.dataset.labelOpen;
+    const labelClose = toggle.dataset.labelClose;
+    if (labelOpen && labelClose) {
+        toggle.setAttribute('aria-label', open ? labelClose : labelOpen);
+    }
+
+    toggle.querySelectorAll('[data-menu-icon]').forEach((icon) => {
+        const isCloseIcon = icon.dataset.menuIcon === 'close';
+        icon.classList.toggle('hidden', open ? !isCloseIcon : isCloseIcon);
+    });
+};
+
+const closeMobileMenus = () => {
+    mobileMenuToggles.forEach((toggle) => {
+        if (toggle.getAttribute('aria-expanded') === 'true') setMobileMenu(toggle, false);
+    });
+};
+
+mobileMenuToggles.forEach((toggle) => {
+    if (!document.getElementById(toggle.dataset.menuToggle)) return;
+
+    toggle.addEventListener('click', () => {
+        setMobileMenu(toggle, toggle.getAttribute('aria-expanded') !== 'true');
+    });
+});
+
+document.addEventListener('click', (event) => {
+    mobileMenuToggles.forEach((toggle) => {
+        if (toggle.getAttribute('aria-expanded') !== 'true') return;
+
+        const target = document.getElementById(toggle.dataset.menuToggle);
+        if (toggle.contains(event.target) || target?.contains(event.target)) return;
+        setMobileMenu(toggle, false);
+    });
+});
+
+document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+
+    mobileMenuToggles.forEach((toggle) => {
+        if (toggle.getAttribute('aria-expanded') !== 'true') return;
+        setMobileMenu(toggle, false);
+        toggle.focus();
+    });
+
+    document.querySelectorAll('details[data-dropdown][open]').forEach((dropdown) => {
+        const summary = dropdown.querySelector(':scope > summary');
+        dropdown.removeAttribute('open');
+        summary?.focus();
+    });
+});
+
+if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
+    const desktopQuery = window.matchMedia('(min-width: 1024px)');
+    const closeOnDesktop = (event) => {
+        if (event.matches) closeMobileMenus();
+    };
+
+    if (typeof desktopQuery.addEventListener === 'function') {
+        desktopQuery.addEventListener('change', closeOnDesktop);
+    } else if (typeof desktopQuery.addListener === 'function') {
+        desktopQuery.addListener(closeOnDesktop);
+    }
+}
+
 // Akordeon: <div data-accordion="single"> hanya membiarkan satu <details> terbuka.
 document.querySelectorAll('[data-accordion="single"]').forEach((accordion) => {
     accordion.addEventListener('toggle', (event) => {

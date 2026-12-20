@@ -25,15 +25,33 @@
         ];
     }
 
+    $isActiveNav = function (string $url): bool {
+        if ($url === '' || $url === '#' || str_starts_with($url, '#')) {
+            return false;
+        }
+
+        $path = trim((string) parse_url($url, PHP_URL_PATH), '/');
+
+        return request()->is($path === '' ? '/' : $path, $path === '' ? '/' : $path . '/*');
+    };
+
     $headerColumns = [
         'header_col_1' => 'flex min-w-0 items-center gap-3',
         'header_col_2' => 'hidden flex-1 items-center justify-center gap-3 lg:flex',
         'header_col_3' => 'flex items-center justify-end gap-2',
     ];
     $hasHeaderLayout = isset($layoutSections) && collect(array_keys($headerColumns))->contains(fn ($area) => $layoutSections->has($area));
+
+    // Pengaturan header_search (placeholder, button_text) juga dipakai kotak pencarian menu ponsel.
+    $headerSearchSection = isset($layoutSections)
+        ? collect(array_keys($headerColumns))->flatMap(fn ($area) => $layoutSections->get($area, collect()))->first(fn ($s) => data_get($s, 'section_type') === 'header_search')
+        : null;
+    $headerSearchConfig = (array) (data_get($headerSearchSection, 'configuration') ?? []);
+    $mobileSearchPlaceholder = trim((string) ($headerSearchConfig['placeholder'] ?? '')) ?: 'Cari informasi...';
+    $mobileSearchButtonText = trim((string) ($headerSearchConfig['button_text'] ?? ''));
 @endphp
 
-<header class="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
+<header class="surface-secondary sticky top-0 z-40 border-b border-on-secondary/10">
     <div class="container-page flex h-16 items-center justify-between gap-4">
         @if($hasHeaderLayout)
             @foreach($headerColumns as $area => $columnClass)
@@ -44,7 +62,7 @@
                 </div>
             @endforeach
         @else
-            <div class="flex min-w-0 items-center">
+            <div class="flex min-w-0 flex-1 items-center">
                 @include('themes.dlhk.sections.header.header_logo.header_logo', ['config' => []])
             </div>
             <div class="hidden flex-1 justify-center lg:flex">
@@ -52,35 +70,54 @@
             </div>
             <div class="flex items-center justify-end gap-2">
                 @include('themes.dlhk.sections.header.header_search.header_search', ['config' => []])
+                @include('themes.dlhk.sections.header.header_button.header_button', ['config' => []])
             </div>
         @endif
 
-        <button type="button" class="btn btn-ghost -mr-2 p-2 lg:hidden" data-toggle="menu-mobile" aria-controls="menu-mobile" aria-expanded="false" aria-label="Buka menu">
-            @include('themes.dlhk.components.icon', ['name' => 'menu', 'class' => 'size-6'])
+        <button type="button" class="inline-flex size-11 shrink-0 items-center justify-center rounded-lg text-on-secondary transition-colors hover:bg-on-secondary/10 lg:hidden" data-menu-toggle="menu-mobile" aria-controls="menu-mobile" aria-expanded="false" aria-label="Buka menu" data-label-open="Buka menu" data-label-close="Tutup menu">
+            <span data-menu-icon="open">
+                @include('themes.dlhk.components.icon', ['name' => 'menu', 'class' => 'size-6'])
+            </span>
+            <span data-menu-icon="close" class="hidden">
+                @include('themes.dlhk.components.icon', ['name' => 'x', 'class' => 'size-6'])
+            </span>
         </button>
     </div>
 
     {{-- Menu mobile --}}
-    <nav id="menu-mobile" class="hidden border-t border-slate-200 bg-white lg:hidden" aria-label="Menu utama">
+    <nav id="menu-mobile" class="hidden border-t border-on-secondary/10 lg:hidden" aria-label="Menu utama">
         <div class="container-page space-y-1 py-4">
-            <form action="{{ route('public.search') }}" method="GET" class="mb-3">
-                <input type="search" name="q" placeholder="Cari informasi..." class="form-input" aria-label="Cari">
+            <form action="{{ route('public.search') }}" method="GET" role="search" class="mb-3 flex items-center gap-1.5">
+                <label for="mobile-search" class="sr-only">{{ $mobileSearchPlaceholder }}</label>
+                <div class="relative min-w-0 flex-1">
+                    <span class="pointer-events-none absolute inset-y-0 left-3 flex items-center text-slate-500">
+                        @include('themes.dlhk.components.icon', ['name' => 'search', 'class' => 'size-4'])
+                    </span>
+                    <input id="mobile-search" type="search" name="q" value="{{ request('q') }}" placeholder="{{ $mobileSearchPlaceholder }}" class="form-input h-11 rounded-full py-1.5 pl-9 pr-3" aria-label="{{ $mobileSearchPlaceholder }}">
+                </div>
+                <button type="submit" class="btn btn-primary h-11 shrink-0 rounded-full {{ $mobileSearchButtonText === '' ? 'w-11 px-0' : 'px-3' }}" aria-label="{{ $mobileSearchButtonText !== '' ? $mobileSearchButtonText : 'Cari' }}">
+                    @include('themes.dlhk.components.icon', ['name' => 'search', 'class' => 'size-4'])
+                    @if($mobileSearchButtonText !== '')
+                        <span class="text-xs">{{ $mobileSearchButtonText }}</span>
+                    @endif
+                </button>
             </form>
             @foreach($navItems as $navItem)
                 @if($navItem['children'] !== [])
+                    @php($mobileGroupActive = collect($navItem['children'])->contains(fn ($child) => $isActiveNav($child['url'])))
                     <details class="group">
-                        <summary class="flex items-center justify-between rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">
+                        <summary class="flex min-h-11 items-center justify-between rounded-lg px-3 text-sm font-medium {{ $mobileGroupActive ? 'bg-on-secondary/10 font-semibold text-on-secondary' : 'text-on-secondary hover:bg-on-secondary/10' }}">
                             {{ $navItem['label'] }}
                             @include('themes.dlhk.components.icon', ['name' => 'chevron-down', 'class' => 'size-4 transition group-open:rotate-180'])
                         </summary>
-                        <div class="ml-3 border-l border-slate-200 pl-3">
+                        <div class="ml-3 space-y-0.5 border-l border-on-secondary/15 py-1 pl-3">
                             @foreach($navItem['children'] as $child)
-                                <a href="{{ $child['url'] }}" target="{{ $child['target'] }}" class="block rounded-lg px-3 py-2 text-sm text-slate-600 hover:bg-slate-50 hover:text-primary">{{ $child['label'] }}</a>
+                                <a href="{{ $child['url'] }}" target="{{ $child['target'] }}" @if($child['target'] === '_blank') rel="noopener noreferrer" @endif class="flex min-h-11 items-center rounded-lg px-3 text-sm {{ $isActiveNav($child['url']) ? 'bg-on-secondary/10 font-semibold text-on-secondary' : 'text-on-secondary hover:bg-on-secondary/10' }}">{{ $child['label'] }}</a>
                             @endforeach
                         </div>
                     </details>
                 @else
-                    <a href="{{ $navItem['url'] }}" target="{{ $navItem['target'] }}" class="block rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-primary">{{ $navItem['label'] }}</a>
+                    <a href="{{ $navItem['url'] }}" target="{{ $navItem['target'] }}" @if($navItem['target'] === '_blank') rel="noopener noreferrer" @endif class="flex min-h-11 items-center rounded-lg px-3 text-sm font-medium {{ $isActiveNav($navItem['url']) ? 'bg-on-secondary/10 font-semibold text-on-secondary' : 'text-on-secondary hover:bg-on-secondary/10' }}">{{ $navItem['label'] }}</a>
                 @endif
             @endforeach
         </div>

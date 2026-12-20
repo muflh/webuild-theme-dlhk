@@ -8,12 +8,12 @@
 <a href="{{ route('home') }}" class="flex min-w-0 items-center gap-3" aria-label="{{ $logoName }}">
     @if($logoMode !== 'name_only')
         @if($logoUrl)
-            <img src="{{ $logoUrl }}" alt="Logo {{ $logoName }}" class="size-10 shrink-0 object-contain">
+            <img src="{{ $logoUrl }}" alt="Logo {{ $logoName }}" class="size-10 shrink-0 rounded-lg bg-white p-1 object-contain">
         @else
-            <span class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary text-sm font-bold text-white">{{ mb_strtoupper($logoInitials) }}</span>
+            <span class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary text-sm font-bold text-on-primary">{{ mb_strtoupper($logoInitials) }}</span>
         @endif
     @endif
     @if($logoMode !== 'logo_only')
-        <span class="truncate text-base font-bold text-slate-900 sm:text-lg">{{ $logoName }}</span>
+        <span class="truncate font-display text-base font-bold text-on-secondary sm:text-lg">{{ $logoName }}</span>
     @endif
 </a>

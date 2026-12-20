@@ -1,9 +1,71 @@
 @php
     $profile = $profile ?? data_get($application ?? null, 'organizationProfile');
     $themeTokens = (array) ($themeConfig ?? data_get($application ?? null, 'activeTheme.configuration', []));
-    $primaryColor = $themeTokens['primary_color'] ?? '#2563eb';
-    $secondaryColor = $themeTokens['secondary_color'] ?? '#1e40af';
-    $accentColor = $themeTokens['accent_color'] ?? '#0ea5e9';
+
+    // Validasi warna dari pengaturan tema; nilai tidak valid kembali ke default tema.
+    $normalizeHex = static function ($value, string $fallback): string {
+        $value = is_string($value) ? trim($value) : '';
+        if (preg_match('/^#([0-9a-f]{3}|[0-9a-f]{6})$/i', $value, $match) === 1) {
+            $hex = strtolower($match[1]);
+            if (strlen($hex) === 3) {
+                $hex = $hex[0].$hex[0].$hex[1].$hex[1].$hex[2].$hex[2];
+            }
+
+            return '#'.$hex;
+        }
+
+        return $fallback;
+    };
+
+    $primaryColor = $normalizeHex($themeTokens['primary_color'] ?? null, '#15803d');
+    $secondaryColor = $normalizeHex($themeTokens['secondary_color'] ?? null, '#071f13');
+    $accentColor = $normalizeHex($themeTokens['accent_color'] ?? null, '#a3e635');
+
+    // Kontras WCAG: pilih teks putih atau ink dan gelapkan primary untuk teks di atas latar terang.
+    $hexToRgb = static function (string $hex): array {
+        $hex = ltrim($hex, '#');
+
+        return [hexdec(substr($hex, 0, 2)), hexdec(substr($hex, 2, 2)), hexdec(substr($hex, 4, 2))];
+    };
+    $luminance = static function (array $rgb): float {
+        $channels = array_map(static function ($value): float {
+            $channel = $value / 255;
+
+            return $channel <= 0.03928 ? $channel / 12.92 : (($channel + 0.055) / 1.055) ** 2.4;
+        }, $rgb);
+
+        return 0.2126 * $channels[0] + 0.7152 * $channels[1] + 0.0722 * $channels[2];
+    };
+    $contrast = static function (string $a, string $b) use ($hexToRgb, $luminance): float {
+        $light = $luminance($hexToRgb($a));
+        $dark = $luminance($hexToRgb($b));
+
+        return (max($light, $dark) + 0.05) / (min($light, $dark) + 0.05);
+    };
+    $inkColor = '#0f172a';
+    $onColor = static function (string $background) use ($contrast, $inkColor): string {
+        return $contrast($background, '#ffffff') >= $contrast($background, $inkColor) ? '#ffffff' : $inkColor;
+    };
+    $mixWithBlack = static function (string $hex, float $ratio) use ($hexToRgb): string {
+        [$r, $g, $b] = $hexToRgb($hex);
+        $factor = 1 - $ratio;
+
+        return sprintf('#%02x%02x%02x', (int) round($r * $factor), (int) round($g * $factor), (int) round($b * $factor));
+    };
+    $primaryInk = $primaryColor;
+    for ($step = 0; $step <= 100; $step++) {
+        $candidate = $step === 0 ? $primaryColor : $mixWithBlack($primaryColor, $step / 100);
+        if ($contrast($candidate, '#ffffff') >= 4.5 && $contrast($candidate, '#f8fafc') >= 4.5) {
+            $primaryInk = $candidate;
+
+            break;
+        }
+    }
+
+    $onPrimary = $onColor($primaryColor);
+    $onSecondary = $onColor($secondaryColor);
+    $onAccent = $onColor($accentColor);
+
     $siteDisplayName = data_get($profile, 'website_name') ?? data_get($application ?? null, 'name') ?? config('app.name', 'Webuild');
     $seoTitle = $seo['title'] ?? $siteDisplayName;
     $seoDescription = $seo['description'] ?? 'Portal resmi layanan informasi publik.';
@@ -47,8 +109,12 @@
     <style>
         :root {
             --theme-primary: {{ $primaryColor }};
+            --theme-primary-ink: {{ $primaryInk }};
             --theme-secondary: {{ $secondaryColor }};
             --theme-accent: {{ $accentColor }};
+            --theme-on-primary: {{ $onPrimary }};
+            --theme-on-secondary: {{ $onSecondary }};
+            --theme-on-accent: {{ $onAccent }};
         }
     </style>
 
