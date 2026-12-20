@@ -13,10 +13,10 @@
                 <span class="badge mb-3">{{ $headingBadge }}</span>
             @endif
             @if(filled($title ?? null))
-                <h2 class="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">{{ $title }}</h2>
+                <h2 class="text-2xl font-bold leading-tight tracking-tight text-slate-900 sm:text-3xl">{{ $title }}</h2>
             @endif
             @if(filled($subtitle ?? null))
-                <p class="mt-2 text-slate-600">{{ $subtitle }}</p>
+                <p class="mt-2 text-base leading-relaxed text-slate-600">{{ $subtitle }}</p>
             @endif
         </div>
         @if(filled($headingActionUrl ?? null) && filled($headingActionText ?? null))

@@ -79,6 +79,7 @@ Kelas komponen di `resources/theme.css`:
 | `container-page`, `section`, `section-muted` | Lebar konten dan jarak vertikal section |
 | `btn` + `btn-primary` / `btn-secondary` / `btn-outline` / `btn-ghost` / `btn-light`, `btn-sm` / `btn-lg` | Tombol |
 | `card`, `card-hover` | Kartu |
+| `[data-tilt-card]` | Efek 3D tilt halus pada kartu (opt-in, hanya pointer hover presisi, menghormati `prefers-reduced-motion`) |
 | `badge`, `badge-muted` | Label kecil |
 | `form-label`, `form-input`, `form-error` | Formulir |
 | `prose-content` | Tipografi HTML dari editor |

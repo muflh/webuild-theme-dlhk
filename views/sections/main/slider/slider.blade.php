@@ -32,12 +32,16 @@
     };
 @endphp
 <section class="section pt-6 sm:pt-8" data-section-type="slider">
-    @if(! empty($config['title']))
-        <div class="container-page mb-4 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-            <h2 class="text-lg font-bold text-slate-900">{{ $config['title'] }}</h2>
-            @if(! empty($config['subtitle']))
-                <p class="text-sm text-slate-500">{{ $config['subtitle'] }}</p>
-            @endif
+    @if(! empty($config['title']) || ! empty($config['subtitle']))
+        <div class="container-page mb-4">
+            <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                @if(! empty($config['title']))
+                    <h2 class="text-xl font-bold leading-tight tracking-tight text-slate-900 sm:text-2xl">{{ $config['title'] }}</h2>
+                @endif
+                @if(! empty($config['subtitle']))
+                    <p class="text-sm text-slate-600 sm:text-base">{{ $config['subtitle'] }}</p>
+                @endif
+            </div>
         </div>
     @endif
     <div class="{{ $sliderFull ? '' : 'container-page' }}">
@@ -52,16 +56,16 @@
                             <img src="{{ $slideImage }}" alt="{{ data_get($slide, 'title') }}" class="size-full object-cover" @unless($loop->first) loading="lazy" @endunless>
                         @endif
                         <div class="absolute inset-0 bg-slate-900" style="opacity: {{ $sliderOverlay }}"></div>
-                        <div class="absolute inset-0 flex flex-col p-6 sm:p-10 {{ $sliderValign }}">
+                        <div class="absolute inset-0 flex flex-col p-5 pb-14 sm:p-8 sm:pb-16 lg:p-10 {{ $sliderValign }}">
                             <div class="max-w-2xl {{ $sliderAlign }}">
                                 @if(data_get($slide, 'title'))
-                                    <h2 class="{{ $sliderTitleSize }} font-bold text-white">{{ data_get($slide, 'title') }}</h2>
+                                    <h2 class="{{ $sliderTitleSize }} font-bold leading-tight tracking-tight text-white">{{ data_get($slide, 'title') }}</h2>
                                 @endif
                                 @if(data_get($slide, 'description'))
-                                    <p class="mt-2 line-clamp-2 text-sm text-white/85 sm:text-base">{{ data_get($slide, 'description') }}</p>
+                                    <p class="mt-2 line-clamp-2 text-sm leading-relaxed text-white/90 sm:text-base">{{ data_get($slide, 'description') }}</p>
                                 @endif
                                 @if(data_get($slide, 'button_text') && data_get($slide, 'button_url'))
-                                    <a href="{{ data_get($slide, 'button_url') }}" class="btn btn-light mt-5">{{ data_get($slide, 'button_text') }}</a>
+                                    <a href="{{ data_get($slide, 'button_url') }}" class="btn btn-light mt-4 sm:mt-5">{{ data_get($slide, 'button_text') }}</a>
                                 @endif
                             </div>
                         </div>
@@ -69,15 +73,17 @@
                 @endforeach
 
                 @if($slides->count() > 1)
-                    <button type="button" data-slider-prev class="absolute left-3 top-1/2 hidden size-10 sm:flex -translate-y-1/2 items-center justify-center rounded-full bg-white/20 text-white backdrop-blur hover:bg-white/40" aria-label="Slide sebelumnya">
+                    <button type="button" data-slider-prev class="absolute left-3 top-1/2 z-10 hidden size-11 -translate-y-1/2 items-center justify-center rounded-full bg-slate-900/70 text-white transition-colors hover:bg-slate-900 focus-visible:outline-white sm:flex" aria-label="Slide sebelumnya">
                         @include('themes.dlhk.components.icon', ['name' => 'chevron-left', 'class' => 'size-5'])
                     </button>
-                    <button type="button" data-slider-next class="absolute right-3 top-1/2 hidden size-10 sm:flex -translate-y-1/2 items-center justify-center rounded-full bg-white/20 text-white backdrop-blur hover:bg-white/40" aria-label="Slide berikutnya">
+                    <button type="button" data-slider-next class="absolute right-3 top-1/2 z-10 hidden size-11 -translate-y-1/2 items-center justify-center rounded-full bg-slate-900/70 text-white transition-colors hover:bg-slate-900 focus-visible:outline-white sm:flex" aria-label="Slide berikutnya">
                         @include('themes.dlhk.components.icon', ['name' => 'chevron-right', 'class' => 'size-5'])
                     </button>
-                    <div class="absolute bottom-4 right-6 flex gap-1.5">
+                    <div class="absolute bottom-2 right-2 z-10 flex items-center sm:bottom-3 sm:right-4">
                         @foreach($slides as $slide)
-                            <button type="button" data-slider-dot class="h-1.5 w-6 rounded-full bg-white/40 aria-[current=true]:bg-white" aria-label="Ke slide {{ $loop->iteration }}"></button>
+                            <button type="button" data-slider-dot class="group flex size-11 items-center justify-center focus-visible:outline-white" aria-label="Ke slide {{ $loop->iteration }}">
+                                <span class="block h-1.5 w-6 rounded-full bg-white/50 transition-colors group-hover:bg-white/80 [[aria-current=true]_&]:bg-white"></span>
+                            </button>
                         @endforeach
                     </div>
                 @endif

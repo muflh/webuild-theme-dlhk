@@ -6,5 +6,5 @@
     <span class="mb-3 flex size-12 items-center justify-center rounded-full bg-slate-100 text-slate-400">
         @include('themes.dlhk.components.icon', ['name' => $emptyIcon ?? 'info', 'class' => 'size-6'])
     </span>
-    <p class="text-sm text-slate-500">{{ $emptyMessage ?? 'Belum ada data untuk ditampilkan.' }}</p>
+    <p class="max-w-md text-sm leading-relaxed text-slate-600">{{ $emptyMessage ?? 'Belum ada data untuk ditampilkan.' }}</p>
 </div>

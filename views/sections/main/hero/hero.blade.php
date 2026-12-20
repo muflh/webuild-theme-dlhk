@@ -15,6 +15,7 @@
         'color' => 'solid',
         default => $config['background_type'] ?? ($heroImage ? 'image' : 'gradient'),
     };
+    $heroType = in_array($heroType, ['solid', 'gradient', 'image'], true) ? $heroType : ($heroImage ? 'image' : 'gradient');
     if ($heroType === 'image' && ! $heroImage) {
         $heroType = 'gradient';
     }
@@ -39,7 +40,7 @@
         default => null,
     };
 
-    $heroAlign = $config['text_align'] ?? 'left';
+    $heroAlign = in_array($config['text_align'] ?? 'left', ['left', 'center', 'right'], true) ? ($config['text_align'] ?? 'left') : 'left';
     $heroAlignClass = match ($heroAlign) {
         'center' => 'mx-auto text-center',
         'right' => 'ml-auto text-right',
@@ -50,10 +51,15 @@
         'right' => 'justify-end',
         default => '',
     };
+    $heroLeadAlign = match ($heroAlign) {
+        'center' => 'mx-auto',
+        'right' => 'ml-auto',
+        default => '',
+    };
     $heroTitleSize = match ($config['text_size'] ?? 'normal') {
-        'small' => 'text-3xl sm:text-4xl',
-        'large', 'extra_large' => 'text-5xl sm:text-6xl',
-        default => 'text-4xl sm:text-5xl',
+        'small' => 'text-2xl sm:text-3xl',
+        'large', 'extra_large' => 'text-4xl sm:text-5xl lg:text-6xl',
+        default => 'text-3xl sm:text-4xl lg:text-5xl',
     };
     $heroHeight = match ($config['section_height'] ?? 'auto') {
         'tall', 'large' => 'min-h-[560px] lg:min-h-[680px]',
@@ -77,17 +83,17 @@
     <div class="container-page w-full py-16 sm:py-24">
         <div class="max-w-3xl {{ $heroAlignClass }}">
             @if($heroHighlight)
-                <span class="mb-4 inline-flex rounded-full px-3 py-1 text-xs font-semibold tracking-wide ring-1 {{ $heroDark ? 'bg-white/15 text-white ring-white/30' : 'bg-primary/10 text-primary ring-primary/20' }}">{{ $heroHighlight }}</span>
+                <span class="mb-4 inline-flex rounded-full px-3 py-1 text-xs font-semibold tracking-wide ring-1 {{ $heroDark ? 'bg-white/15 text-white ring-white/30' : 'bg-primary/10 text-primary-ink ring-primary/20' }}">{{ $heroHighlight }}</span>
             @endif
-            <h1 class="{{ $heroTitleSize }} font-bold tracking-tight {{ $heroDark ? 'text-white' : 'text-slate-900' }}">{{ $heroTitle }}</h1>
+            <h1 class="{{ $heroTitleSize }} font-bold leading-tight tracking-tight break-words {{ $heroDark ? 'text-white' : 'text-slate-900' }}">{{ $heroTitle }}</h1>
             @if($heroSubtitle)
-                <p class="mt-5 text-lg leading-relaxed {{ $heroDark ? 'text-white/85' : 'text-slate-600' }}">{{ $heroSubtitle }}</p>
+                <p class="mt-4 max-w-2xl text-base leading-relaxed sm:mt-5 sm:text-lg {{ $heroLeadAlign }} {{ $heroDark ? 'text-white/90' : 'text-slate-600' }}">{{ $heroSubtitle }}</p>
             @endif
 
             @if($heroShowSearch)
                 <form action="{{ route('public.search') }}" method="GET" role="search" class="mt-8 flex max-w-xl gap-2 {{ $heroAlign === 'center' ? 'mx-auto' : ($heroAlign === 'right' ? 'ml-auto' : '') }}">
-                    <input type="search" name="q" placeholder="{{ $config['search_placeholder'] ?? 'Cari layanan atau informasi...' }}" class="form-input flex-1 py-3 {{ $heroDark ? 'border-0' : '' }}" aria-label="Cari">
-                    <button type="submit" class="btn {{ $heroDark ? 'btn-light' : 'btn-primary' }}">@include('themes.dlhk.components.icon', ['name' => 'search', 'class' => 'size-4']) Cari</button>
+                    <input type="search" name="q" placeholder="{{ $config['search_placeholder'] ?? 'Cari layanan atau informasi...' }}" class="form-input min-w-0 flex-1 py-3 text-base sm:text-sm {{ $heroDark ? 'border-0' : '' }}" aria-label="Cari">
+                    <button type="submit" class="btn shrink-0 {{ $heroDark ? 'btn-light' : 'btn-primary' }}">@include('themes.dlhk.components.icon', ['name' => 'search', 'class' => 'size-4']) Cari</button>
                 </form>
             @endif
 

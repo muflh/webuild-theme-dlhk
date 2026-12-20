@@ -15,7 +15,8 @@
         '1:1' => 'aspect-square',
         default => 'aspect-video',
     };
-    $videoHorizontal = ($config['layout_orientation'] ?? 'vertical') === 'horizontal';
+    $videoNarrow = (int) data_get($col ?? [], 'col_span', 12) < 8;
+    $videoHorizontal = ! $videoNarrow && ($config['layout_orientation'] ?? 'vertical') === 'horizontal';
     $videoTitle = $config['title'] ?? 'Video Profil';
     $videoSubtitle = $config['subtitle'] ?? 'Mengenal lebih dekat layanan dan program kerja kami.';
 @endphp
@@ -24,8 +25,8 @@
         @include('themes.dlhk.components.section-heading', ['title' => $videoTitle, 'subtitle' => $videoSubtitle, 'headingAlign' => $videoHorizontal ? 'left' : 'center'])
         <div class="{{ $videoHorizontal ? '' : 'mx-auto max-w-4xl' }}">
             @if($videoUrl)
-                <div class="{{ $videoAspect }} overflow-hidden rounded-2xl bg-slate-900 shadow-lg">
-                    <iframe src="{{ $videoUrl }}" title="{{ $videoTitle }}" class="size-full" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                <div class="{{ $videoAspect }} overflow-hidden rounded-xl bg-slate-900 shadow-sm">
+                    <iframe src="{{ $videoUrl }}" title="{{ $videoTitle }}" class="size-full border-0" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
                 </div>
             @else
                 @include('themes.dlhk.components.empty-state', ['emptyMessage' => 'Atur URL video pada pengaturan komponen.', 'emptyIcon' => 'play'])

@@ -1,3 +1,5 @@
+import Lenis from 'lenis';
+
 // Interaksi ringan tema DLHK tanpa framework.
 
 // Tombol buka/tutup: <button data-toggle="id-target">
@@ -150,3 +152,140 @@ document.querySelectorAll('[data-filter-group]').forEach((group) => {
         });
     }));
 });
+
+// Tombol buka/tutup semua FAQ: [data-accordion-toggle-all] di dalam section FAQ.
+document.querySelectorAll('[data-accordion-toggle-all]').forEach((button) => {
+    const section = button.closest('[data-section-type="faq"]');
+    if (!section) return;
+
+    const items = [...section.querySelectorAll('details')];
+    if (!items.length) return;
+
+    const updateLabel = () => {
+        const allOpen = items.every((item) => item.open);
+        button.textContent = allOpen ? 'Tutup semua' : 'Buka semua';
+        button.setAttribute('aria-expanded', String(allOpen));
+    };
+
+    button.addEventListener('click', () => {
+        const allOpen = items.every((item) => item.open);
+        items.forEach((item) => { item.open = !allOpen; });
+        updateLabel();
+    });
+
+    items.forEach((item) => item.addEventListener('toggle', updateLabel));
+    updateLabel();
+});
+
+// Efek 3D tilt kartu: opt-in lewat atribut data-tilt-card.
+// Hanya aktif untuk pointer hover presisi dan nonaktif saat prefers-reduced-motion: reduce.
+const initTiltCards = () => {
+    const cards = document.querySelectorAll('[data-tilt-card]');
+    if (!cards.length || typeof window.matchMedia !== 'function') return;
+
+    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const maxTilt = 4;
+
+    const resetCard = (card) => {
+        card.style.removeProperty('--tilt-rx');
+        card.style.removeProperty('--tilt-ry');
+        card.style.removeProperty('--tilt-glow-x');
+        card.style.removeProperty('--tilt-glow-y');
+    };
+
+    cards.forEach((card) => {
+        if (card.dataset.tiltReady === 'true') return;
+        card.dataset.tiltReady = 'true';
+
+        let frame = 0;
+        let point = null;
+
+        const update = () => {
+            frame = 0;
+            if (!point || !finePointer.matches || reducedMotion.matches) return;
+
+            const rect = card.getBoundingClientRect();
+            if (!rect.width || !rect.height) return;
+
+            const px = Math.min(1, Math.max(0, (point.x - rect.left) / rect.width));
+            const py = Math.min(1, Math.max(0, (point.y - rect.top) / rect.height));
+            const rotateX = (0.5 - py) * maxTilt * 2;
+            const rotateY = (px - 0.5) * maxTilt * 2;
+
+            card.style.setProperty('--tilt-rx', `${rotateX.toFixed(2)}deg`);
+            card.style.setProperty('--tilt-ry', `${rotateY.toFixed(2)}deg`);
+            card.style.setProperty('--tilt-glow-x', `${(px * 100).toFixed(1)}%`);
+            card.style.setProperty('--tilt-glow-y', `${(py * 100).toFixed(1)}%`);
+        };
+
+        const clear = () => {
+            point = null;
+            if (frame) {
+                cancelAnimationFrame(frame);
+                frame = 0;
+            }
+            resetCard(card);
+        };
+
+        card.addEventListener('pointermove', (event) => {
+            if (event.pointerType === 'touch') return;
+            if (!finePointer.matches || reducedMotion.matches) {
+                clear();
+                return;
+            }
+
+            point = { x: event.clientX, y: event.clientY };
+            if (!frame) frame = requestAnimationFrame(update);
+        }, { passive: true });
+
+        card.addEventListener('pointerleave', clear, { passive: true });
+        card.addEventListener('pointercancel', clear, { passive: true });
+
+        const onMotionChange = () => {
+            if (!finePointer.matches || reducedMotion.matches) clear();
+        };
+
+        if (typeof finePointer.addEventListener === 'function') {
+            finePointer.addEventListener('change', onMotionChange);
+            reducedMotion.addEventListener('change', onMotionChange);
+        } else if (typeof finePointer.addListener === 'function') {
+            finePointer.addListener(onMotionChange);
+            reducedMotion.addListener(onMotionChange);
+        }
+    });
+};
+
+// Smooth scroll dengan Lenis; area scroll internal (Customizer, dropdown, overflow) dikecualikan.
+const lenisPrevent = (node) => {
+    if (!(node instanceof Element)) return false;
+    if (node.id === 'wb-customizer-host') return true;
+    if (node.closest('[data-lenis-prevent], .drawer, .modal, .modal-host, .picker-list, .tabs')) return true;
+
+    const overflowY = window.getComputedStyle(node).overflowY;
+    return (overflowY === 'auto' || overflowY === 'scroll') && node.scrollHeight > node.clientHeight + 1;
+};
+
+const initSmoothScroll = () => {
+    if (typeof window === 'undefined' || typeof Element === 'undefined') return;
+
+    new Lenis({
+        autoRaf: true,
+        anchors: { offset: -80 },
+        prevent: lenisPrevent,
+        respectReducedMotion: true,
+    });
+};
+
+const initThemeMotion = () => {
+    initTiltCards();
+    initSmoothScroll();
+};
+
+if (typeof document !== 'undefined') {
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initThemeMotion, { once: true });
+    } else {
+        initThemeMotion();
+    }
+}

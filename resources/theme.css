@@ -76,6 +76,39 @@
         scroll-behavior: smooth;
     }
 
+    /* Aturan inti Lenis (diambil dari lenis/dist/lenis.css) agar tidak perlu impor CSS dari JS. */
+    html.lenis,
+    html.lenis body {
+        height: auto;
+    }
+
+    html.lenis {
+        scroll-behavior: auto;
+    }
+
+    .lenis:not(.lenis-autoToggle).lenis-stopped {
+        overflow: clip;
+    }
+
+    .lenis [data-lenis-prevent],
+    .lenis [data-lenis-prevent-wheel],
+    .lenis [data-lenis-prevent-touch],
+    .lenis [data-lenis-prevent-keyboard],
+    .lenis [data-lenis-prevent-vertical],
+    .lenis [data-lenis-prevent-horizontal] {
+        overscroll-behavior: contain;
+    }
+
+    .lenis.lenis-smooth iframe {
+        pointer-events: none;
+    }
+
+    .lenis.lenis-autoToggle {
+        transition-property: overflow;
+        transition-duration: 1ms;
+        transition-behavior: allow-discrete;
+    }
+
     h1,
     h2,
     h3,
@@ -284,6 +317,54 @@
         & iframe {
             @apply aspect-video h-auto w-full rounded-xl;
         }
+    }
+}
+
+/* Efek 3D tilt kartu (opt-in lewat atribut data-tilt-card, hanya pointer hover presisi). */
+[data-tilt-card] {
+    position: relative;
+    --tilt-rx: 0deg;
+    --tilt-ry: 0deg;
+    --tilt-glow-x: 50%;
+    --tilt-glow-y: 50%;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    [data-tilt-card] {
+        transform: perspective(1000px) rotateX(var(--tilt-rx)) rotateY(var(--tilt-ry));
+        transition: transform 250ms ease, translate 250ms ease, box-shadow 250ms ease;
+    }
+
+    [data-tilt-card]:hover {
+        transform: perspective(1000px) rotateX(var(--tilt-rx)) rotateY(var(--tilt-ry));
+        box-shadow: 0 14px 30px -18px color-mix(in srgb, var(--color-secondary) 35%, transparent), 0 4px 10px -6px color-mix(in srgb, var(--color-secondary) 18%, transparent);
+    }
+
+    [data-tilt-card]::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        pointer-events: none;
+        background: radial-gradient(circle at var(--tilt-glow-x) var(--tilt-glow-y), color-mix(in srgb, var(--color-primary) 12%, transparent), transparent 55%);
+        opacity: 0;
+        transition: opacity 250ms ease;
+    }
+
+    [data-tilt-card]:hover::after {
+        opacity: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    [data-tilt-card],
+    [data-tilt-card]:hover {
+        transform: none !important;
+        transition: none !important;
+    }
+
+    [data-tilt-card]::after {
+        display: none;
     }
 }
 

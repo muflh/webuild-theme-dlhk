@@ -12,6 +12,17 @@
 - Footer solid berbasis token: `footer`, `quick_links`, dan widget `contact`, `social_media` (`columns`, `include_organization_profile`, platform profil/tambahan), `maps_embed` di `footer_col_1..3`; data kosong tidak merender blok kosong.
 - Field tetap di `component_settings` dilengkapi mengikuti inventaris: `header_search.button_text`, `header_button.target`, `header_button.button_size`, `header_button.icon`. Tidak ada opsi variant baru.
 
+### Tahap 2: Kartu bersama, section beranda, 3D tilt, Lenis
+
+- Komponen kartu bersama (`content-card`, `document-item`, `agenda-item`, `link-card`, `dynamic-card`, `app-card`, `section-heading`, `empty-state`, `faq-item`) dirapikan: skala tipografi dan `leading-*`, jarak `p-5`/`gap-*`, radius, meta `text-sm`, serta kontras teks memakai `primary-ink`/`on-primary`/`on-secondary` (bukan `text-white` di atas warna utama).
+- `document-item` dan `agenda-item` kini responsif di 375px (tombol unduh turun baris), `link-card`/`dynamic-card`/`app-card` memakai judul 2 baris dan deskripsi `leading-relaxed`, `app-card` tidak lagi memakai `text-slate-400` untuk teks host.
+- Section beranda utama dirapikan untuk 375px/768px/1280px: `hero`, `slider` (tanpa `backdrop-blur`, kontrol minimal 44px, dot `aria-current`), `contents`, `single_highlight` (`background_style`), `maklumat_pelayanan`, `documents`, `profile_video`, `media_gallery` (filter `photo`/`video`, arah marquee, overlay solid), `agenda`, `faq` (`show_toggle_all`), `card_info`, `card_grid`, `pranala` (`variant` `list`/`card`/`grid`/`strip`, `text_align`).
+- Dukungan kolom sempit (`col_span < 8`) ditambahkan pada grid/komponen beranda agar tidak terjepit; `$inFooter` ditambahkan untuk `contents`, `documents`, `agenda`, dan `card_grid` (daftar ringkas `text-on-secondary`).
+- Efek 3D tilt hover kartu opt-in lewat atribut `data-tilt-card` (vanilla JS + CSS, `requestAnimationFrame`, maks. 4°, highlight/shadow berbasis token `--color-primary`/`--color-secondary`, reset mulus saat `pointerleave`). Hanya aktif di `@media (hover: hover) and (pointer: fine)` dan nonaktif saat `prefers-reduced-motion: reduce`; tidak menangani klik/fokus sehingga navigasi keyboard dan tautan tetap normal. Dipasang pada kartu konten, dokumen, agenda, tautan, konten dinamis, aplikasi, kartu layanan, dan pranala.
+- Smooth scroll memakai paket resmi `lenis` ^1.3.32 (terpasang 1.3.32) dengan `autoRaf: true`, `anchors: { offset: -80 }` untuk header sticky 64px, `respectReducedMotion: true`, dan opsi `prevent` untuk Customizer Tema (Shadow DOM `#wb-customizer-host`), dropdown, serta elemen ber-overflow scroll. `allowNestedScroll` tidak diaktifkan.
+- Aturan CSS `lenis/dist/lenis.css` disalin ke `resources/theme.css` (tidak diimpor dari JS) dan `html.lenis { scroll-behavior: auto; }` ditambahkan agar tidak bentrok dengan `scroll-behavior: smooth`.
+- Build ulang: `dist/theme.css`, `dist/theme.js` (30 kB, berisi Lenis), font self-host tetap di `dist/assets/`.
+
 ### Catatan & proposal
 
 - `surface_color` (krem DLHK) belum ditambahkan ke `settings_schema`; usulan bila krem resmi ingin dapat diatur dari customizer.
