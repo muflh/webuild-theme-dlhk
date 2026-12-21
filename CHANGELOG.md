@@ -23,6 +23,12 @@
 - Aturan CSS `lenis/dist/lenis.css` disalin ke `resources/theme.css` (tidak diimpor dari JS) dan `html.lenis { scroll-behavior: auto; }` ditambahkan agar tidak bentrok dengan `scroll-behavior: smooth`.
 - Build ulang: `dist/theme.css`, `dist/theme.js` (30 kB, berisi Lenis), font self-host tetap di `dist/assets/`.
 
+### Tahap 3A: Komponen bersama, section page builder/layanan, indeks fitur
+
+- Komponen bersama `comments`, `faq-item`, `flash`, `org-tree-node`, `page-builder`, `page-header`, `person-card` dirapikan: hierarki heading, tipografi/leading, kontras token (`primary-ink`, `on-primary`), `break-words`, `min-w-0`, empty/answer kosong aman, dan `aria-current` breadcrumb; `org-tree-node` tidak lagi membuat tautan `#` saat slug kosong dan indentasi pohon menyusut di ponsel.
+- Section `audio` (dukungan `layout_style` kartu/minimal + cabang footer `$inFooter`), `booking_methods` (kolom sempit vertikal, token tombol/ikon), `booking_tracking` (ditemukan di `views/sections/main/booking_tracking/`; label sr-only, form responsif, dan cabang footer `$inFooter`), `content_reference` dan `document_reference` (empty state, kolom sempit, meta aman), `geo_map` (hilangkan gradient, `data-tilt-card`, dukungan `columns`/`sort_by` judul), `guestbook_widget` (permukaan `surface-secondary`, tanpa gradient/`rounded-3xl`/`text-white`, QR `max-w-full`, cabang footer), `html_embed` (wrapper aman horizontal tanpa scroll halaman), `image` (dukungan `layout_orientation`, empty state, radius `xl`), `organization_structure`, `registered_applications`, serta `website_profile` horizontal/vertical (token `primary-ink`, `min-w-0`, `break-words`, border aksen).
+- Indeks fitur `features/content`, `features/document`, `features/media` dirapikan: filter dengan `aria-current`, toolbar/search responsif yang mempertahankan query, form filter dokumen berlabel sr-only, folder dokumen tanpa kartu bersarang, `data-tilt-card` pada kartu media, fallback media tanpa tautan mati, judul kartu `h3`, dan grid mobile satu kolom.
+
 ### Catatan & proposal
 
 - `surface_color` (krem DLHK) belum ditambahkan ke `settings_schema`; usulan bila krem resmi ingin dapat diatur dari customizer.

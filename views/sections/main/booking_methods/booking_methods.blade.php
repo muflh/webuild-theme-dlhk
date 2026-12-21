@@ -8,7 +8,8 @@
         ['icon' => 'user', 'title' => 'Isi data diri', 'text' => 'Lengkapi nama, nomor telepon, dan jumlah pengunjung.'],
         ['icon' => 'ticket', 'title' => 'Simpan kode booking', 'text' => 'Gunakan kode booking untuk melacak status dan saat datang.'],
     ];
-    $bookingHorizontal = ($config['layout_orientation'] ?? 'horizontal') === 'horizontal';
+    $bookingHorizontal = ($config['layout_orientation'] ?? 'horizontal') !== 'vertical' && (int) data_get($col ?? [], 'col_span', 12) >= 8;
+    $bookingButtonUrl = filled($config['button_url'] ?? null) ? $config['button_url'] : route('public.booking.index');
 @endphp
 <section class="section section-muted" data-section-type="booking_methods">
     <div class="container-page">
@@ -19,20 +20,20 @@
         ])
         <ol class="grid gap-5 {{ $bookingHorizontal ? 'md:grid-cols-3' : 'mx-auto max-w-2xl' }}">
             @foreach($bookingSteps as $step)
-                <li class="card flex gap-4 p-6 {{ $bookingHorizontal ? 'flex-col' : 'items-start' }}">
-                    <span class="flex size-12 shrink-0 items-center justify-center rounded-xl bg-primary text-white">
+                <li class="card flex gap-4 p-5 sm:p-6 {{ $bookingHorizontal ? 'flex-col' : 'items-start' }}">
+                    <span class="flex size-12 shrink-0 items-center justify-center rounded-xl bg-primary text-on-primary">
                         @include('themes.dlhk.components.icon', ['name' => $step['icon'], 'class' => 'size-6'])
                     </span>
-                    <div>
-                        <p class="text-xs font-semibold uppercase tracking-wider text-primary">Langkah {{ $loop->iteration }}</p>
-                        <h3 class="mt-1 font-semibold text-slate-900">{{ $step['title'] }}</h3>
-                        <p class="mt-1 text-sm text-slate-600">{{ $step['text'] }}</p>
+                    <div class="min-w-0">
+                        <p class="text-xs font-semibold uppercase tracking-wider text-primary-ink">Langkah {{ $loop->iteration }}</p>
+                        <h3 class="mt-1 break-words text-lg font-semibold leading-snug text-slate-900">{{ $step['title'] }}</h3>
+                        <p class="mt-1 break-words text-sm leading-relaxed text-slate-600">{{ $step['text'] }}</p>
                     </div>
                 </li>
             @endforeach
         </ol>
         <div class="mt-8 flex flex-wrap justify-center gap-3">
-            <a href="{{ $config['button_url'] ?? route('public.booking.index') }}" class="btn btn-primary">{{ $config['button_text'] ?? 'Buat Reservasi' }}</a>
+            <a href="{{ $bookingButtonUrl }}" class="btn btn-primary">{{ $config['button_text'] ?? 'Buat Reservasi' }}</a>
             <a href="{{ route('public.booking.track') }}" class="btn btn-outline">Lacak Booking</a>
         </div>
     </div>

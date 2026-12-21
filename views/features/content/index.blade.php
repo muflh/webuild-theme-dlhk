@@ -7,6 +7,11 @@
 @php
     $indexTitle = $pageSettings['title'] ?? data_get($feature ?? null, 'name', 'Berita');
     $indexVariant = request('layout', $layoutVariant ?? ($pageSettings['default_variant'] ?? 'grid'));
+    $indexVariant = in_array($indexVariant, ['grid', 'list'], true) ? $indexVariant : 'grid';
+    $indexHasItems = $contents instanceof \Illuminate\Support\Collection
+        ? $contents->isNotEmpty()
+        : count($contents ?? []) > 0;
+    $indexCategoryFilters = collect($availableCategories ?? []);
 @endphp
 
 @section('content')
@@ -17,24 +22,47 @@
     ])
 
     <div class="container-page py-10">
-        <div class="mb-8 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-            <div class="flex flex-wrap gap-2">
-                <a href="{{ url()->current() }}" class="btn btn-sm {{ request('category') ? 'btn-ghost' : 'btn-primary' }}">Semua</a>
-                @foreach(($availableCategories ?? []) as $indexCategory)
-                    <a href="{{ request()->fullUrlWithQuery(['category' => data_get($indexCategory, 'slug'), 'page' => null]) }}"
-                       class="btn btn-sm {{ request('category') === data_get($indexCategory, 'slug') ? 'btn-primary' : 'btn-ghost' }}">{{ data_get($indexCategory, 'name') }}</a>
+        <div class="mb-8 flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
+            <nav aria-label="Filter kategori" class="flex flex-wrap gap-2">
+                <a href="{{ request()->fullUrlWithQuery(['category' => null, 'page' => null]) }}"
+                   class="btn btn-sm min-h-10 {{ request('category') ? 'btn-ghost' : 'btn-secondary' }}"
+                   @if(! request('category')) aria-current="page" @endif>Semua</a>
+                @foreach($indexCategoryFilters as $indexCategory)
+                    @php($indexCategorySlug = data_get($indexCategory, 'slug'))
+                    <a href="{{ request()->fullUrlWithQuery(['category' => $indexCategorySlug, 'page' => null]) }}"
+                       class="btn btn-sm min-h-10 {{ request('category') === $indexCategorySlug ? 'btn-secondary' : 'btn-ghost' }}"
+                       @if(request('category') === $indexCategorySlug) aria-current="page" @endif>{{ data_get($indexCategory, 'name') }}</a>
                 @endforeach
-            </div>
-            <div class="flex gap-2">
-                <form method="GET" class="flex-1">
-                    <input type="search" name="search" value="{{ request('search') }}" placeholder="Cari {{ mb_strtolower($indexTitle) }}..." class="form-input md:w-64" aria-label="Cari">
+            </nav>
+            <div class="flex min-w-0 flex-col gap-2 sm:flex-row sm:items-center">
+                <form method="GET" class="flex min-w-0 flex-1 gap-2 sm:flex-none">
+                    @if(request('category'))
+                        <input type="hidden" name="category" value="{{ request('category') }}">
+                    @endif
+                    @if(request('layout'))
+                        <input type="hidden" name="layout" value="{{ $indexVariant }}">
+                    @endif
+                    <input type="search" name="search" value="{{ request('search') }}" placeholder="Cari {{ mb_strtolower($indexTitle) }}..." class="form-input min-w-0 sm:w-64" aria-label="Cari {{ $indexTitle }}">
+                    <button type="submit" class="btn btn-outline shrink-0" aria-label="Cari">
+                        @include('themes.dlhk.components.icon', ['name' => 'search', 'class' => 'size-4'])
+                    </button>
                 </form>
-                <a href="{{ request()->fullUrlWithQuery(['layout' => 'grid']) }}" class="btn btn-sm {{ $indexVariant === 'grid' ? 'btn-primary' : 'btn-ghost' }}" aria-label="Tampilan grid">@include('themes.dlhk.components.icon', ['name' => 'grid', 'class' => 'size-4'])</a>
-                <a href="{{ request()->fullUrlWithQuery(['layout' => 'list']) }}" class="btn btn-sm {{ $indexVariant === 'list' ? 'btn-primary' : 'btn-ghost' }}" aria-label="Tampilan daftar">@include('themes.dlhk.components.icon', ['name' => 'list', 'class' => 'size-4'])</a>
+                <div class="flex shrink-0 gap-2" role="group" aria-label="Tampilan daftar">
+                    <a href="{{ request()->fullUrlWithQuery(['layout' => 'grid', 'page' => null]) }}"
+                       class="btn btn-sm min-h-11 min-w-11 justify-center {{ $indexVariant === 'grid' ? 'btn-secondary' : 'btn-ghost' }}"
+                       aria-label="Tampilan grid" @if($indexVariant === 'grid') aria-current="true" @endif>
+                        @include('themes.dlhk.components.icon', ['name' => 'grid', 'class' => 'size-4'])
+                    </a>
+                    <a href="{{ request()->fullUrlWithQuery(['layout' => 'list', 'page' => null]) }}"
+                       class="btn btn-sm min-h-11 min-w-11 justify-center {{ $indexVariant === 'list' ? 'btn-secondary' : 'btn-ghost' }}"
+                       aria-label="Tampilan daftar" @if($indexVariant === 'list') aria-current="true" @endif>
+                        @include('themes.dlhk.components.icon', ['name' => 'list', 'class' => 'size-4'])
+                    </a>
+                </div>
             </div>
         </div>
 
-        @if(count($contents ?? []) === 0)
+        @if(! $indexHasItems)
             @include('themes.dlhk.components.empty-state', ['emptyMessage' => 'Belum ada konten yang sesuai.', 'emptyIcon' => 'megaphone'])
         @else
             <div class="{{ $indexVariant === 'list' ? 'space-y-4' : 'grid gap-6 sm:grid-cols-2 lg:grid-cols-3' }}">
