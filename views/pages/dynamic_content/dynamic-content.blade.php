@@ -24,8 +24,11 @@
                        class="btn btn-sm {{ data_get($selectedCategory ?? null, 'id') == data_get($catalogCategory, 'id') ? 'btn-primary' : 'btn-ghost' }}">{{ data_get($catalogCategory, 'name') }}</a>
                 @endforeach
             </div>
-            <form method="GET">
-                <input type="search" name="search" value="{{ $search ?? '' }}" placeholder="Cari..." class="form-input md:w-64" aria-label="Cari">
+            <form method="GET" class="flex min-w-0 gap-2 md:w-64 md:shrink-0">
+                <input type="search" name="search" value="{{ $search ?? '' }}" placeholder="Cari..." class="form-input min-w-0 flex-1" aria-label="Cari">
+                <button type="submit" class="btn btn-outline shrink-0" aria-label="Cari">
+                    @include('themes.dlhk.components.icon', ['name' => 'search', 'class' => 'size-4'])
+                </button>
             </form>
         </div>
 

@@ -9,40 +9,46 @@
     $documentExt = strtolower(data_get($document, 'file_type') ?: pathinfo((string) data_get($document, 'file_name'), PATHINFO_EXTENSION));
     $documentCanPreview = $documentExt === 'pdf' && (($previewFileSize ?? 0) <= 20 * 1024 * 1024);
     $documentSize = data_get($document, 'file_size');
+    $documentDescription = data_get($document, 'description');
+    $documentTitle = data_get($document, 'title');
+    $documentMeta = [
+        'Kategori' => data_get($document, 'category.name'),
+        'Format' => $documentExt ? strtoupper($documentExt) : null,
+        'Ukuran' => is_numeric($documentSize) ? \Illuminate\Support\Number::fileSize((int) $documentSize, 1) : $documentSize,
+        'Diunggah' => data_get($document, 'created_at') ? \Illuminate\Support\Carbon::parse(data_get($document, 'created_at'))->locale('id')->translatedFormat('d F Y') : null,
+        'Dilihat' => ! is_null(data_get($document, 'view_count')) ? number_format((int) data_get($document, 'view_count'), 0, ',', '.') : null,
+        'Diunduh' => ! is_null(data_get($document, 'download_count')) ? number_format((int) data_get($document, 'download_count'), 0, ',', '.') : null,
+    ];
 @endphp
 
 @section('content')
     @include('themes.dlhk.components.page-header', [
-        'title' => data_get($document, 'title'),
+        'title' => $documentTitle,
         'subtitle' => null,
-        'breadcrumbs' => [['label' => 'Dokumen', 'url' => route('public.documents.index')], ['label' => \Illuminate\Support\Str::limit(data_get($document, 'title'), 40)]],
+        'breadcrumbs' => [['label' => 'Dokumen', 'url' => route('public.documents.index')], ['label' => \Illuminate\Support\Str::limit($documentTitle, 40)]],
     ])
 
     <div class="container-page grid gap-10 py-10 lg:grid-cols-3">
-        <div class="space-y-6 lg:col-span-2">
-            @if(data_get($document, 'description'))
-                <div class="prose-content">{!! nl2br(e(data_get($document, 'description'))) !!}</div>
+        <div class="min-w-0 space-y-6 lg:col-span-2">
+            @if(filled($documentDescription))
+                <div class="prose-content break-words">{!! nl2br(e($documentDescription)) !!}</div>
             @endif
             @if($documentCanPreview)
-                <iframe src="{{ route('public.documents.preview', data_get($document, 'id')) }}" title="Pratinjau {{ data_get($document, 'title') }}" class="h-[75vh] w-full rounded-2xl border border-slate-200"></iframe>
+                <iframe src="{{ route('public.documents.preview', data_get($document, 'id')) }}" title="Pratinjau {{ $documentTitle }}" loading="lazy" class="aspect-[3/4] w-full rounded-xl border border-slate-200 sm:aspect-[4/3]"></iframe>
+            @endif
+            @if(blank($documentDescription) && ! $documentCanPreview)
+                @include('themes.dlhk.components.empty-state', ['emptyMessage' => 'Tidak ada deskripsi atau pratinjau untuk dokumen ini.', 'emptyIcon' => 'file'])
             @endif
         </div>
 
-        <aside class="space-y-6">
-            <div class="card p-6">
+        <aside class="min-w-0 space-y-6">
+            <div class="card p-5 sm:p-6">
                 <dl class="space-y-3 text-sm">
-                    @foreach([
-                        'Kategori' => data_get($document, 'category.name'),
-                        'Format' => $documentExt ? strtoupper($documentExt) : null,
-                        'Ukuran' => is_numeric($documentSize) ? \Illuminate\Support\Number::fileSize((int) $documentSize, 1) : $documentSize,
-                        'Diunggah' => data_get($document, 'created_at') ? \Illuminate\Support\Carbon::parse(data_get($document, 'created_at'))->locale('id')->translatedFormat('d F Y') : null,
-                        'Dilihat' => data_get($document, 'view_count'),
-                        'Diunduh' => data_get($document, 'download_count'),
-                    ] as $metaLabel => $metaValue)
+                    @foreach($documentMeta as $metaLabel => $metaValue)
                         @if(! is_null($metaValue) && $metaValue !== '')
                             <div class="flex justify-between gap-4">
-                                <dt class="text-slate-500">{{ $metaLabel }}</dt>
-                                <dd class="text-right font-medium text-slate-900">{{ $metaValue }}</dd>
+                                <dt class="shrink-0 text-slate-500">{{ $metaLabel }}</dt>
+                                <dd class="min-w-0 break-words text-right font-medium text-slate-900">{{ $metaValue }}</dd>
                             </div>
                         @endif
                     @endforeach
@@ -54,8 +60,8 @@
 
             @if(collect($relatedDocuments ?? [])->isNotEmpty())
                 <div>
-                    <h2 class="mb-3 font-semibold text-slate-900">Dokumen Terkait</h2>
-                    <div class="space-y-3">
+                    <h2 class="mb-3 text-lg font-semibold text-slate-900">Dokumen Terkait</h2>
+                    <div class="space-y-4">
                         @foreach($relatedDocuments as $relatedDocument)
                             @include('themes.dlhk.components.document-item', ['document' => $relatedDocument, 'docVariant' => 'list'])
                         @endforeach

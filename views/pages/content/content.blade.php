@@ -13,24 +13,30 @@
     $detailDate = data_get($content, 'published_at') ? \Illuminate\Support\Carbon::parse(data_get($content, 'published_at'))->locale('id') : null;
     $detailImage = data_get($content, 'featured_image_url') ?? data_get($content, 'image_url');
     $detailCategories = collect(data_get($content, 'categories') ?? []);
+    $detailTitle = data_get($content, 'title');
+    $detailBody = data_get($content, 'content');
 @endphp
 
 @section('content')
     <article class="container-page py-10">
         <nav aria-label="Breadcrumb" class="mb-6 flex flex-wrap items-center gap-1.5 text-sm text-slate-500">
-            <a href="{{ route('home') }}" class="hover:text-primary">Beranda</a>
+            <a href="{{ route('home') }}" class="hover:text-primary-ink">Beranda</a>
             @include('themes.dlhk.components.icon', ['name' => 'chevron-right', 'class' => 'size-3.5 text-slate-400'])
-            <a href="{{ $detailIndexUrl }}" class="hover:text-primary">{{ $detailIndexLabel }}</a>
+            <a href="{{ $detailIndexUrl }}" class="hover:text-primary-ink">{{ $detailIndexLabel }}</a>
+            @include('themes.dlhk.components.icon', ['name' => 'chevron-right', 'class' => 'size-3.5 text-slate-400'])
+            <span class="text-slate-700" aria-current="page">{{ \Illuminate\Support\Str::limit($detailTitle, 40) }}</span>
         </nav>
 
         <div class="grid gap-10 lg:grid-cols-3">
-            <div class="lg:col-span-2">
-                <div class="mb-4 flex flex-wrap gap-2">
-                    @foreach($detailCategories as $detailCategory)
-                        <a href="{{ data_get($detailCategory, 'slug') ? route('public.categories.show', data_get($detailCategory, 'slug')) : '#' }}" class="badge">{{ data_get($detailCategory, 'name') }}</a>
-                    @endforeach
-                </div>
-                <h1 class="text-3xl font-bold leading-tight tracking-tight text-slate-900 sm:text-4xl">{{ data_get($content, 'title') }}</h1>
+            <div class="min-w-0 lg:col-span-2">
+                @if($detailCategories->isNotEmpty())
+                    <div class="mb-4 flex flex-wrap gap-2">
+                        @foreach($detailCategories as $detailCategory)
+                            <a href="{{ data_get($detailCategory, 'slug') ? route('public.categories.show', data_get($detailCategory, 'slug')) : '#' }}" class="badge">{{ data_get($detailCategory, 'name') }}</a>
+                        @endforeach
+                    </div>
+                @endif
+                <h1 class="break-words text-3xl font-bold leading-tight tracking-tight text-slate-900 sm:text-4xl">{{ $detailTitle }}</h1>
                 <div class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-slate-500">
                     @if(data_get($content, 'author_display_name'))
                         <span class="flex items-center gap-1.5">@include('themes.dlhk.components.icon', ['name' => 'user', 'class' => 'size-4']) {{ data_get($content, 'author_display_name') }}</span>
@@ -44,10 +50,18 @@
                 </div>
 
                 @if($detailImage && data_get($content, 'show_thumbnail_on_detail', true))
-                    <img src="{{ $detailImage }}" alt="{{ data_get($content, 'title') }}" class="mt-8 aspect-video w-full rounded-2xl object-cover">
+                    <div class="mt-8 overflow-hidden rounded-xl bg-slate-100">
+                        <img src="{{ $detailImage }}" alt="{{ $detailTitle }}" loading="lazy" class="aspect-video w-full object-cover">
+                    </div>
                 @endif
 
-                <div class="prose-content mt-8 text-lg">{!! data_get($content, 'content') !!}</div>
+                @if(filled($detailBody))
+                    <div class="prose-content mt-8 break-words">{!! $detailBody !!}</div>
+                @else
+                    <div class="mt-8">
+                        @include('themes.dlhk.components.empty-state', ['emptyMessage' => 'Isi konten belum tersedia.', 'emptyIcon' => 'file'])
+                    </div>
+                @endif
 
                 @if(collect(data_get($content, 'tags') ?? [])->isNotEmpty())
                     <div class="mt-8 flex flex-wrap gap-2">
@@ -57,9 +71,9 @@
                     </div>
                 @endif
 
-                <div class="mt-8 flex items-center gap-3 border-t border-slate-200 pt-6 text-sm">
+                <div class="mt-8 flex flex-wrap items-center gap-2 border-t border-slate-200 pt-6 text-sm sm:gap-3">
                     <span class="font-medium text-slate-700">Bagikan:</span>
-                    <a href="https://wa.me/?text={{ urlencode(data_get($content, 'title') . ' ' . url()->current()) }}" target="_blank" rel="noopener" class="btn btn-sm btn-ghost">WhatsApp</a>
+                    <a href="https://wa.me/?text={{ urlencode($detailTitle . ' ' . url()->current()) }}" target="_blank" rel="noopener" class="btn btn-sm btn-ghost">WhatsApp</a>
                     <a href="https://www.facebook.com/sharer/sharer.php?u={{ urlencode(url()->current()) }}" target="_blank" rel="noopener" class="btn btn-sm btn-ghost">Facebook</a>
                     <a href="https://twitter.com/intent/tweet?url={{ urlencode(url()->current()) }}" target="_blank" rel="noopener" class="btn btn-sm btn-ghost">X</a>
                 </div>
@@ -67,11 +81,11 @@
                 @include('themes.dlhk.components.comments', ['config' => [], 'commentable' => $content, 'commentableType' => 'content'])
             </div>
 
-            <aside class="space-y-6">
+            <aside class="min-w-0 space-y-6">
                 @foreach(['Terpopuler' => $popularContents ?? collect(), 'Terkait' => $relatedContents ?? collect()] as $asideTitle => $asideItems)
                     @if(collect($asideItems)->isNotEmpty())
                         <div class="card p-5">
-                            <h2 class="mb-4 font-semibold text-slate-900">{{ $asideTitle }}</h2>
+                            <h2 class="mb-4 text-lg font-semibold text-slate-900">{{ $asideTitle }}</h2>
                             <div class="space-y-4">
                                 @foreach(collect($asideItems)->take(5) as $asideItem)
                                     @include('themes.dlhk.components.content-card', ['item' => $asideItem, 'cardVariant' => 'compact', 'cardType' => $detailType])

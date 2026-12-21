@@ -14,11 +14,11 @@
 
     <div class="container-page max-w-3xl py-10">
         <form method="GET" class="mb-6 flex gap-2">
-            <input type="search" name="search" value="{{ $search ?? '' }}" placeholder="Cari pertanyaan..." class="form-input" aria-label="Cari pertanyaan">
+            <input type="search" name="search" value="{{ $search ?? '' }}" placeholder="Cari pertanyaan..." class="form-input min-w-0 flex-1" aria-label="Cari pertanyaan">
             @if($faqSelected)
                 <input type="hidden" name="category" value="{{ $faqSelected }}">
             @endif
-            <button class="btn btn-primary">Cari</button>
+            <button type="submit" class="btn btn-primary shrink-0">Cari</button>
         </form>
 
         @if(($pageSettings['show_category_filter'] ?? true) && collect($categories ?? [])->isNotEmpty())
@@ -32,7 +32,7 @@
             </div>
         @endif
 
-        <div class="space-y-3">
+        <div class="space-y-4">
             @forelse(($faqs ?? []) as $faqItem)
                 @include('themes.dlhk.components.faq-item', ['faqItem' => $faqItem, 'faqOpen' => false])
             @empty
