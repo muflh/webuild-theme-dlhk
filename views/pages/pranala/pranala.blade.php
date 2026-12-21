@@ -9,9 +9,9 @@
     @include('themes.dlhk.components.page-header', ['title' => $pranalaPageTitle, 'subtitle' => $subtitle ?? ($pageSettings['subtitle'] ?? null), 'breadcrumbs' => [['label' => $pranalaPageTitle]]])
 
     <div class="container-page py-10">
-        <form method="GET" class="mb-8 flex max-w-md gap-2">
-            <input type="search" name="search" value="{{ $search ?? '' }}" placeholder="Cari tautan..." class="form-input" aria-label="Cari tautan">
-            <button class="btn btn-primary">Cari</button>
+        <form method="GET" class="mb-8 flex gap-2 sm:max-w-md">
+            <input type="search" name="search" value="{{ $search ?? '' }}" placeholder="Cari tautan..." class="form-input min-w-0 flex-1" aria-label="Cari tautan">
+            <button type="submit" class="btn btn-primary shrink-0">Cari</button>
         </form>
         @if(count($links ?? []) === 0)
             @include('themes.dlhk.components.empty-state', ['emptyMessage' => 'Tautan tidak ditemukan.', 'emptyIcon' => 'link'])

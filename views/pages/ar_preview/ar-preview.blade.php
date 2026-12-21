@@ -14,9 +14,11 @@
 
     <div class="container-page py-10">
         @if(data_get($arPreview ?? null, 'file_url'))
-            <model-viewer src="{{ data_get($arPreview, 'file_url') }}" alt="{{ data_get($arPreview, 'title') }}" ar camera-controls auto-rotate shadow-intensity="1"
-                class="block h-[70vh] w-full rounded-2xl bg-slate-100"></model-viewer>
-            <p class="mt-3 text-center text-sm text-slate-500">Seret untuk memutar · cubit untuk memperbesar · ketuk ikon AR di perangkat seluler</p>
+            <div class="overflow-hidden rounded-2xl border border-slate-200 bg-slate-100">
+                <model-viewer src="{{ data_get($arPreview, 'file_url') }}" alt="{{ data_get($arPreview, 'title') }}" ar camera-controls auto-rotate shadow-intensity="1"
+                    class="block h-[60vh] min-h-80 w-full"></model-viewer>
+            </div>
+            <p class="mt-3 text-center text-sm leading-relaxed text-slate-500">Seret untuk memutar, cubit untuk memperbesar, atau ketuk ikon AR di perangkat seluler.</p>
         @else
             @include('themes.dlhk.components.empty-state', ['emptyMessage' => 'Model 3D tidak tersedia.', 'emptyIcon' => 'layers'])
         @endif

@@ -18,12 +18,12 @@
             <div class="grid gap-5 sm:grid-cols-2">
                 <div class="sm:col-span-2">
                     <label for="name" class="form-label">Nama lengkap</label>
-                    <input id="name" name="name" value="{{ old('name') }}" required maxlength="255" class="form-input">
+                    <input id="name" name="name" value="{{ old('name') }}" required maxlength="255" autocomplete="name" class="form-input">
                     @error('name')<p class="form-error">{{ $message }}</p>@enderror
                 </div>
                 <div>
                     <label for="phone" class="form-label">Nomor telepon / WhatsApp</label>
-                    <input id="phone" type="tel" name="phone" value="{{ old('phone') }}" required maxlength="50" class="form-input">
+                    <input id="phone" type="tel" name="phone" value="{{ old('phone') }}" required maxlength="50" autocomplete="tel" class="form-input">
                     @error('phone')<p class="form-error">{{ $message }}</p>@enderror
                 </div>
                 <div>
@@ -33,7 +33,7 @@
                 </div>
                 <div>
                     <label for="party_size" class="form-label">Jumlah rombongan</label>
-                    <input id="party_size" type="number" name="party_size" min="1" max="500" value="{{ old('party_size', 1) }}" required class="form-input">
+                    <input id="party_size" type="number" name="party_size" min="1" max="500" value="{{ old('party_size', 1) }}" required inputmode="numeric" class="form-input">
                     @error('party_size')<p class="form-error">{{ $message }}</p>@enderror
                 </div>
                 @if(collect($categories ?? [])->isNotEmpty())

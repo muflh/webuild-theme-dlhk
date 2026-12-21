@@ -29,6 +29,22 @@
 - Section `audio` (dukungan `layout_style` kartu/minimal + cabang footer `$inFooter`), `booking_methods` (kolom sempit vertikal, token tombol/ikon), `booking_tracking` (ditemukan di `views/sections/main/booking_tracking/`; label sr-only, form responsif, dan cabang footer `$inFooter`), `content_reference` dan `document_reference` (empty state, kolom sempit, meta aman), `geo_map` (hilangkan gradient, `data-tilt-card`, dukungan `columns`/`sort_by` judul), `guestbook_widget` (permukaan `surface-secondary`, tanpa gradient/`rounded-3xl`/`text-white`, QR `max-w-full`, cabang footer), `html_embed` (wrapper aman horizontal tanpa scroll halaman), `image` (dukungan `layout_orientation`, empty state, radius `xl`), `organization_structure`, `registered_applications`, serta `website_profile` horizontal/vertical (token `primary-ink`, `min-w-0`, `break-words`, border aksen).
 - Indeks fitur `features/content`, `features/document`, `features/media` dirapikan: filter dengan `aria-current`, toolbar/search responsif yang mempertahankan query, form filter dokumen berlabel sr-only, folder dokumen tanpa kartu bersarang, `data-tilt-card` pada kartu media, fallback media tanpa tautan mati, judul kartu `h3`, dan grid mobile satu kolom.
 
+### Tahap 3B: Halaman dalam (Batch 1 & 2)
+
+- Batch 1: halaman dalam lain di `views/pages/` (agenda, katalog konten dinamis, berita/artikel, dokumen, FAQ, halaman statis, dan pencarian) dirapikan memakai komponen bersama (`page-header`, `pagination`, `empty-state`, kartu konten) dengan token warna tema, `data-tilt-card` pada kartu yang dapat diklik, heading `h1` tunggal, serta pencarian responsif `min-w-0 flex-1` + tombol `shrink-0`.
+- Batch 2: 13 file halaman dalam tersisa dirapikan untuk 375px/768px/1280px dan data kosong:
+  - `applications`, `pranala/pranala`, `geo_map/geo-map-list`: form pencarian `type="submit"` responsif di ponsel, kartu memakai `app-card`/`link-card`/section `geo_map` yang sudah ada, paginasi dan `empty-state` tetap.
+  - `ar_preview/ar-preview`: viewer dalam bingkai berbingkai `rounded-2xl` dengan tinggi `h-[60vh] min-h-80`, teks petunjuk `leading-relaxed`, empty state tetap.
+  - `booking/booking`: label opsional memakai `text-slate-500`, nama layanan `break-words`, atribut `autocomplete`/`inputmode`, tombol submit eksplisit.
+  - `booking/booking_print`: tetap ramah cetak (`print:border-0 print:p-0 print:shadow-none print:py-0`, tombol Cetak `.no-print`), heading `h1` untuk nama situs, nilai kosong ditampilkan `-`, QR hanya dirender bila kode booking ada.
+  - `booking/booking_track`: label status Bahasa Indonesia (Disetujui/Terkonfirmasi/Sudah hadir/Ditolak/Dibatalkan/Menunggu verifikasi) dengan token `primary-ink`/`red`/`slate` (tanpa palet `emerald`), badge fleksibel di ponsel, form `min-w-0 flex-1`.
+  - `geo_map/geo-map`: peta `isolate overflow-hidden`, tinggi `h-80 sm:h-[60vh] lg:h-[70vh]`, `role="region"` berlabel, `data-lenis-prevent`, `scrollWheelZoom: false` agar gulir halaman tidak terjebak, daftar layer `break-words` dengan ikon `text-primary-ink`.
+  - `guestbook`: `autocomplete` pada nama/telepon dan `inputmode="numeric"` untuk jumlah rombongan.
+  - `organization_structure` & detail: heading `h2` sr-only untuk bagan/daftar, pohon dibatasi `max-w-4xl`, foto pengguna `aspect-[4/5]`, nama pejabat `h2 text-lg font-semibold leading-snug`, empty state saat pejabat dan deskripsi kosong.
+  - `profile/profile`: panel memakai kelas `card`, judul panel `h2 text-lg font-semibold`, seluruh `text-primary` dsb. diganti `primary-ink`, `shadow-xs` dihapus, kartu identitas hanya tampil bila ada logo atau nama organisasi berbeda, tautan/alamat `break-words`, iframe peta `min-w-0`.
+  - `pranala/links` dan `views/sections/main/website_profile` sudah bersih (alias/komponen sudah memakai token) sehingga tidak diubah.
+- `theme.json`: ditambahkan `layout_presets` (sebelumnya belum ada di tema) berisi 3 preset portal dinas dengan `header`, `main`, dan `footer` memakai section & varian yang valid — `layanan_publik` (hero, contents `featured_list`, dokumen, agenda, maklumat pelayanan), `profil_dinas` (hero, website_profile horizontal, struktur organisasi, FAQ, booking_methods, guestbook_widget), dan `informasi_publik` (hero, dokumen list, FAQ, maklumat pelayanan, media_gallery, geo_map). Tanpa `thumbnail` karena berkas gambar preset belum tersedia; seluruh `col_span` berjumlah 12 per baris.
+
 ### Catatan & proposal
 
 - `surface_color` (krem DLHK) belum ditambahkan ke `settings_schema`; usulan bila krem resmi ingin dapat diatur dari customizer.

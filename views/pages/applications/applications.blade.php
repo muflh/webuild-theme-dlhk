@@ -9,9 +9,9 @@
     @include('themes.dlhk.components.page-header', ['title' => $appsTitle, 'subtitle' => $pageSettings['subtitle'] ?? null, 'breadcrumbs' => [['label' => $appsTitle]]])
 
     <div class="container-page py-10">
-        <form method="GET" class="mb-8 flex max-w-md gap-2">
-            <input type="search" name="search" value="{{ $search ?? '' }}" placeholder="Cari aplikasi..." class="form-input" aria-label="Cari aplikasi">
-            <button class="btn btn-primary">Cari</button>
+        <form method="GET" class="mb-8 flex gap-2 sm:max-w-md">
+            <input type="search" name="search" value="{{ $search ?? '' }}" placeholder="Cari aplikasi..." class="form-input min-w-0 flex-1" aria-label="Cari aplikasi">
+            <button type="submit" class="btn btn-primary shrink-0">Cari</button>
         </form>
         @if(count($applications ?? []) === 0)
             @include('themes.dlhk.components.empty-state', ['emptyMessage' => 'Aplikasi tidak ditemukan.', 'emptyIcon' => 'apps'])

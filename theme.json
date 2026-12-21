@@ -71,6 +71,84 @@
             "quick_links"
         ]
     },
+    "layout_presets": [
+        {
+            "key": "layanan_publik",
+            "name": "Layanan Publik",
+            "description": "Untuk dinas yang menonjolkan berita terbaru, dokumen publik, agenda, dan maklumat pelayanan.",
+            "header": {
+                "col_1": { "section_type": "header_logo", "configuration": {} },
+                "col_2": { "section_type": "header_menu", "configuration": {} },
+                "col_3": { "section_type": "header_search", "configuration": { "placeholder": "Cari informasi..." } }
+            },
+            "main": [
+                { "columns": [ { "col_span": 12, "section_type": "hero", "configuration": { "background_type": "solid", "section_height": "auto", "text_align": "left" } } ] },
+                { "columns": [ { "col_span": 12, "section_type": "contents", "configuration": { "layout_variant": "featured_list", "limit": 5 } } ] },
+                { "columns": [
+                    { "col_span": 6, "section_type": "documents", "configuration": { "layout_variant": "grid", "limit": 4 } },
+                    { "col_span": 6, "section_type": "agenda", "configuration": { "timeframe": "this_month", "limit": 4 } }
+                ] },
+                { "columns": [ { "col_span": 12, "section_type": "maklumat_pelayanan", "configuration": { "background_style": "primary" } } ] }
+            ],
+            "footer": {
+                "col_1": { "section_type": "contact", "configuration": {} },
+                "col_2": { "section_type": "quick_links", "configuration": { "title": "Tautan Cepat" } },
+                "col_3": { "section_type": "maps_embed", "configuration": {} }
+            }
+        },
+        {
+            "key": "profil_dinas",
+            "name": "Profil Dinas",
+            "description": "Untuk dinas yang menonjolkan profil instansi, struktur organisasi, layanan kunjungan, dan tanya jawab.",
+            "header": {
+                "col_1": { "section_type": "header_logo", "configuration": {} },
+                "col_2": { "section_type": "header_menu", "configuration": {} },
+                "col_3": { "section_type": "header_search", "configuration": { "placeholder": "Cari informasi..." } }
+            },
+            "main": [
+                { "columns": [ { "col_span": 12, "section_type": "hero", "configuration": { "background_type": "solid", "section_height": "auto", "text_align": "left" } } ] },
+                { "columns": [ { "col_span": 12, "section_type": "website_profile", "configuration": { "layout_orientation": "horizontal" } } ] },
+                { "columns": [
+                    { "col_span": 6, "section_type": "organization_structure", "configuration": { "limit": 6 } },
+                    { "col_span": 6, "section_type": "faq", "configuration": { "layout_orientation": "vertical", "limit": 6 } }
+                ] },
+                { "columns": [
+                    { "col_span": 6, "section_type": "booking_methods", "configuration": { "layout_orientation": "vertical" } },
+                    { "col_span": 6, "section_type": "guestbook_widget", "configuration": {} }
+                ] }
+            ],
+            "footer": {
+                "col_1": { "section_type": "contact", "configuration": {} },
+                "col_2": { "section_type": "quick_links", "configuration": { "title": "Tautan Cepat" } },
+                "col_3": { "section_type": "maps_embed", "configuration": {} }
+            }
+        },
+        {
+            "key": "informasi_publik",
+            "name": "Informasi Publik",
+            "description": "Untuk dinas yang menonjolkan dokumen publik, FAQ, galeri kegiatan, dan peta tematik.",
+            "header": {
+                "col_1": { "section_type": "header_logo", "configuration": {} },
+                "col_2": { "section_type": "header_menu", "configuration": {} },
+                "col_3": { "section_type": "header_search", "configuration": { "placeholder": "Cari informasi..." } }
+            },
+            "main": [
+                { "columns": [ { "col_span": 12, "section_type": "hero", "configuration": { "background_type": "solid", "section_height": "auto", "text_align": "left" } } ] },
+                { "columns": [
+                    { "col_span": 6, "section_type": "documents", "configuration": { "layout_variant": "list", "limit": 4 } },
+                    { "col_span": 6, "section_type": "faq", "configuration": { "layout_orientation": "vertical", "limit": 6 } }
+                ] },
+                { "columns": [ { "col_span": 12, "section_type": "maklumat_pelayanan", "configuration": { "background_style": "light" } } ] },
+                { "columns": [ { "col_span": 12, "section_type": "media_gallery", "configuration": { "layout_variant": "asymmetric_grid", "limit": 8 } } ] },
+                { "columns": [ { "col_span": 12, "section_type": "geo_map", "configuration": { "columns": "3" } } ] }
+            ],
+            "footer": {
+                "col_1": { "section_type": "contact", "configuration": {} },
+                "col_2": { "section_type": "quick_links", "configuration": { "title": "Tautan Cepat" } },
+                "col_3": { "section_type": "maps_embed", "configuration": {} }
+            }
+        }
+    ],
     "component_variants": {
         "header_logo": {
             "configuration_key": "mode",

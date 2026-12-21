@@ -29,10 +29,10 @@
                         @foreach($bookingSchedules as $schedule)
                             <label class="flex cursor-pointer gap-3 rounded-xl border border-slate-200 p-4 has-checked:border-primary has-checked:bg-primary/5">
                                 <input type="radio" name="schedule_id" value="{{ data_get($schedule, 'id') }}" required class="mt-1 accent-(--color-primary)" @checked(old('schedule_id') == data_get($schedule, 'id'))>
-                                <span>
-                                    <span class="block font-medium text-slate-900">{{ data_get($schedule, 'name') ?? data_get($schedule, 'title') }}</span>
+                                <span class="min-w-0">
+                                    <span class="block break-words font-medium text-slate-900">{{ data_get($schedule, 'name') ?? data_get($schedule, 'title') }}</span>
                                     @if(data_get($schedule, 'description'))
-                                        <span class="mt-0.5 block text-xs text-slate-500">{{ \Illuminate\Support\Str::limit(strip_tags(data_get($schedule, 'description')), 90) }}</span>
+                                        <span class="mt-0.5 block break-words text-xs leading-relaxed text-slate-500">{{ \Illuminate\Support\Str::limit(strip_tags(data_get($schedule, 'description')), 90) }}</span>
                                     @endif
                                 </span>
                             </label>
@@ -50,22 +50,22 @@
                 </div>
                 <div>
                     <label for="party_size" class="form-label">Jumlah pengunjung</label>
-                    <input id="party_size" type="number" name="party_size" min="1" max="100" value="{{ old('party_size', 1) }}" required class="form-input">
+                    <input id="party_size" type="number" name="party_size" min="1" max="100" value="{{ old('party_size', 1) }}" required inputmode="numeric" class="form-input">
                     @error('party_size')<p class="form-error">{{ $message }}</p>@enderror
                 </div>
                 <div>
                     <label for="visitor_name" class="form-label">Nama lengkap</label>
-                    <input id="visitor_name" name="visitor_name" value="{{ old('visitor_name') }}" required maxlength="255" class="form-input">
+                    <input id="visitor_name" name="visitor_name" value="{{ old('visitor_name') }}" required maxlength="255" autocomplete="name" class="form-input">
                     @error('visitor_name')<p class="form-error">{{ $message }}</p>@enderror
                 </div>
                 <div>
                     <label for="visitor_phone" class="form-label">Nomor telepon / WhatsApp</label>
-                    <input id="visitor_phone" type="tel" name="visitor_phone" value="{{ old('visitor_phone') }}" required maxlength="50" class="form-input">
+                    <input id="visitor_phone" type="tel" name="visitor_phone" value="{{ old('visitor_phone') }}" required maxlength="50" autocomplete="tel" class="form-input">
                     @error('visitor_phone')<p class="form-error">{{ $message }}</p>@enderror
                 </div>
                 <div>
-                    <label for="visitor_email" class="form-label">Email <span class="font-normal text-slate-400">(opsional)</span></label>
-                    <input id="visitor_email" type="email" name="visitor_email" value="{{ old('visitor_email') }}" class="form-input">
+                    <label for="visitor_email" class="form-label">Email <span class="font-normal text-slate-500">(opsional)</span></label>
+                    <input id="visitor_email" type="email" name="visitor_email" value="{{ old('visitor_email') }}" autocomplete="email" class="form-input">
                 </div>
                 <div>
                     <label for="visitor_category" class="form-label">Kategori pengunjung</label>
@@ -76,11 +76,11 @@
                     </select>
                 </div>
                 <div class="sm:col-span-2">
-                    <label for="visitor_origin" class="form-label">Asal instansi / daerah <span class="font-normal text-slate-400">(opsional)</span></label>
+                    <label for="visitor_origin" class="form-label">Asal instansi / daerah <span class="font-normal text-slate-500">(opsional)</span></label>
                     <input id="visitor_origin" name="visitor_origin" value="{{ old('visitor_origin') }}" maxlength="255" class="form-input">
                 </div>
                 <div class="sm:col-span-2">
-                    <label for="notes" class="form-label">Catatan <span class="font-normal text-slate-400">(opsional)</span></label>
+                    <label for="notes" class="form-label">Catatan <span class="font-normal text-slate-500">(opsional)</span></label>
                     <textarea id="notes" name="notes" rows="3" maxlength="1000" class="form-input">{{ old('notes') }}</textarea>
                 </div>
             </div>
