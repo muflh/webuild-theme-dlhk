@@ -128,9 +128,11 @@
 <body class="flex min-h-screen flex-col bg-white font-sans text-slate-800 antialiased">
     <a href="#konten-utama" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:shadow">Lewati ke konten utama</a>
 
+    <div class="page-progress" data-page-progress aria-hidden="true"></div>
+
     @include('themes.dlhk.layouts.header')
 
-    <main id="konten-utama" class="flex-1">
+    <main id="konten-utama" class="site-main flex-1">
         @yield('content')
     </main>
 

@@ -56,7 +56,7 @@
                             <img src="{{ $slideImage }}" alt="{{ data_get($slide, 'title') }}" class="size-full object-cover" @unless($loop->first) loading="lazy" @endunless>
                         @endif
                         <div class="absolute inset-0 bg-slate-900" style="opacity: {{ $sliderOverlay }}"></div>
-                        <div class="absolute inset-0 flex flex-col p-5 pb-14 sm:p-8 sm:pb-16 lg:p-10 {{ $sliderValign }}">
+                        <div class="absolute inset-0 flex flex-col p-5 pb-14 sm:px-16 sm:pt-8 sm:pb-16 lg:px-20 lg:pt-10 lg:pb-16 {{ $sliderValign }}">
                             <div class="max-w-2xl {{ $sliderAlign }}">
                                 @if(data_get($slide, 'title'))
                                     <h2 class="{{ $sliderTitleSize }} font-bold leading-tight tracking-tight text-white">{{ data_get($slide, 'title') }}</h2>
@@ -73,10 +73,10 @@
                 @endforeach
 
                 @if($slides->count() > 1)
-                    <button type="button" data-slider-prev class="absolute left-3 top-1/2 z-10 hidden size-11 -translate-y-1/2 items-center justify-center rounded-full bg-slate-900/70 text-white transition-colors hover:bg-slate-900 focus-visible:outline-white sm:flex" aria-label="Slide sebelumnya">
+                    <button type="button" data-slider-prev class="absolute left-3 top-1/2 z-10 hidden size-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-slate-900/85 text-white transition-colors hover:bg-slate-900 focus-visible:outline-white sm:flex" aria-label="Slide sebelumnya">
                         @include('themes.dlhk.components.icon', ['name' => 'chevron-left', 'class' => 'size-5'])
                     </button>
-                    <button type="button" data-slider-next class="absolute right-3 top-1/2 z-10 hidden size-11 -translate-y-1/2 items-center justify-center rounded-full bg-slate-900/70 text-white transition-colors hover:bg-slate-900 focus-visible:outline-white sm:flex" aria-label="Slide berikutnya">
+                    <button type="button" data-slider-next class="absolute right-3 top-1/2 z-10 hidden size-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-slate-900/85 text-white transition-colors hover:bg-slate-900 focus-visible:outline-white sm:flex" aria-label="Slide berikutnya">
                         @include('themes.dlhk.components.icon', ['name' => 'chevron-right', 'class' => 'size-5'])
                     </button>
                     <div class="absolute bottom-2 right-2 z-10 flex items-center sm:bottom-3 sm:right-4">

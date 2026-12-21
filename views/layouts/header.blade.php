@@ -51,7 +51,7 @@
     $mobileSearchButtonText = trim((string) ($headerSearchConfig['button_text'] ?? ''));
 @endphp
 
-<header class="surface-secondary sticky top-0 z-40 border-b border-on-secondary/10">
+<header class="site-header surface-secondary sticky top-0 z-40 border-b border-on-secondary/10">
     <div class="container-page flex h-16 items-center justify-between gap-4">
         @if($hasHeaderLayout)
             @foreach($headerColumns as $area => $columnClass)

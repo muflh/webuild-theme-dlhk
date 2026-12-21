@@ -18,7 +18,7 @@
     $footerTermsUrl = $footerConfig['terms_url'] ?? null;
 @endphp
 
-<footer class="surface-secondary mt-auto text-sm">
+<footer class="site-footer surface-secondary mt-auto text-sm">
     <div class="container-page grid gap-10 py-12 md:grid-cols-3">
         @if($hasFooterLayout)
             @foreach($footerAreas as $area => $footerSections)

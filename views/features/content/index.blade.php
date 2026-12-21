@@ -26,12 +26,12 @@
             <nav aria-label="Filter kategori" class="flex flex-wrap gap-2">
                 <a href="{{ request()->fullUrlWithQuery(['category' => null, 'page' => null]) }}"
                    class="btn btn-sm min-h-10 {{ request('category') ? 'btn-ghost' : 'btn-secondary' }}"
-                   @if(! request('category')) aria-current="page" @endif>Semua</a>
+                   @if(! request('category')) aria-current="page" data-category-pill @endif>Semua</a>
                 @foreach($indexCategoryFilters as $indexCategory)
                     @php($indexCategorySlug = data_get($indexCategory, 'slug'))
                     <a href="{{ request()->fullUrlWithQuery(['category' => $indexCategorySlug, 'page' => null]) }}"
                        class="btn btn-sm min-h-10 {{ request('category') === $indexCategorySlug ? 'btn-secondary' : 'btn-ghost' }}"
-                       @if(request('category') === $indexCategorySlug) aria-current="page" @endif>{{ data_get($indexCategory, 'name') }}</a>
+                       @if(request('category') === $indexCategorySlug) aria-current="page" data-category-pill @endif>{{ data_get($indexCategory, 'name') }}</a>
                 @endforeach
             </nav>
             <div class="flex min-w-0 flex-col gap-2 sm:flex-row sm:items-center">

@@ -140,18 +140,124 @@ document.querySelectorAll('[data-slider]').forEach((slider) => {
 });
 
 // Filter galeri: tombol [data-filter="kategori"] menyaring item [data-filter-item="kategori"].
+// Indikator pill bergeser mengikuti tombol aktif; item yang tampil masuk dengan stagger ringan.
+const prefersReducedMotion = () => typeof window !== 'undefined'
+    && typeof window.matchMedia === 'function'
+    && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 document.querySelectorAll('[data-filter-group]').forEach((group) => {
-    const buttons = group.querySelectorAll('[data-filter]');
-    const items = group.querySelectorAll('[data-filter-item]');
+    const buttons = [...group.querySelectorAll('[data-filter]')];
+    const items = [...group.querySelectorAll('[data-filter-item]')];
+    const indicator = group.querySelector('[data-filter-indicator]');
+    if (!buttons.length) return;
+
+    let activeButton = buttons.find((button) => button.getAttribute('aria-pressed') === 'true') ?? buttons[0];
+
+    const placeIndicator = (button, animate) => {
+        if (!indicator || !button) return;
+        if (!animate) indicator.style.transition = 'none';
+        indicator.style.width = `${button.offsetWidth}px`;
+        indicator.style.height = `${button.offsetHeight}px`;
+        indicator.style.transform = `translate(${button.offsetLeft}px, ${button.offsetTop}px)`;
+        if (!animate) {
+            void indicator.offsetWidth;
+            indicator.style.removeProperty('transition');
+        }
+        indicator.classList.add('is-visible');
+        indicator.closest('.filter-tabs')?.classList.add('is-ready');
+    };
+
+    const syncIndicator = () => placeIndicator(activeButton, false);
+    syncIndicator();
+    window.addEventListener('resize', syncIndicator, { passive: true });
+    if (document.fonts?.ready) document.fonts.ready.then(syncIndicator);
+
+    items.forEach((item) => {
+        item.addEventListener('animationend', (event) => {
+            if (event.animationName === 'filter-item-in') item.classList.remove('filter-item-enter');
+        });
+    });
 
     buttons.forEach((button) => button.addEventListener('click', () => {
         const value = button.dataset.filter;
+        activeButton = button;
         buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+        placeIndicator(button, true);
+
+        const shouldAnimate = !prefersReducedMotion();
+        let visibleIndex = 0;
         items.forEach((item) => {
-            item.classList.toggle('hidden', value !== 'all' && item.dataset.filterItem !== value);
+            const show = value === 'all' || item.dataset.filterItem === value;
+            item.classList.toggle('hidden', !show);
+            item.classList.remove('filter-item-enter');
+            if (!show) return;
+            if (shouldAnimate) {
+                item.style.setProperty('--filter-index', String(Math.min(visibleIndex, 4)));
+                void item.offsetWidth;
+                item.classList.add('filter-item-enter');
+            }
+            visibleIndex += 1;
         });
     }));
 });
+
+// Progress bar tipis di bagian atas saat navigasi internal (tanpa SPA).
+const initPageProgress = () => {
+    const bar = document.querySelector('[data-page-progress]');
+    if (!bar) return;
+
+    const start = () => {
+        if (prefersReducedMotion()) return;
+        bar.classList.add('is-active');
+    };
+
+    const reset = () => {
+        bar.classList.remove('is-active');
+        bar.style.transition = 'none';
+        bar.style.transform = 'scaleX(0)';
+        bar.style.opacity = '0';
+        void bar.offsetWidth;
+        bar.style.removeProperty('transition');
+        bar.style.removeProperty('transform');
+        bar.style.removeProperty('opacity');
+    };
+
+    document.addEventListener('click', (event) => {
+        if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+        const link = event.target.closest('a[href]');
+        if (!link || link.hasAttribute('download')) return;
+        if (link.target && link.target !== '_self') return;
+
+        const href = link.getAttribute('href');
+        if (!href || href.startsWith('#') || /^(mailto|tel|javascript):/i.test(href)) return;
+
+        try {
+            const url = new URL(link.href, window.location.href);
+            if (url.origin !== window.location.origin) return;
+            if (url.pathname === window.location.pathname && url.search === window.location.search) return;
+            start();
+        } catch {
+            // Abaikan URL yang tidak dapat diurai.
+        }
+    });
+
+    document.addEventListener('submit', (event) => {
+        const form = event.target;
+        if (!(form instanceof HTMLFormElement) || event.defaultPrevented) return;
+        if (form.target && form.target !== '_self') return;
+
+        try {
+            const url = new URL(form.getAttribute('action') || window.location.href, window.location.href);
+            if (url.origin === window.location.origin) start();
+        } catch {
+            // Abaikan URL yang tidak dapat diurai.
+        }
+    });
+
+    window.addEventListener('beforeunload', start);
+    window.addEventListener('pageshow', reset);
+};
 
 // Tombol buka/tutup semua FAQ: [data-accordion-toggle-all] di dalam section FAQ.
 document.querySelectorAll('[data-accordion-toggle-all]').forEach((button) => {
@@ -280,6 +386,7 @@ const initSmoothScroll = () => {
 const initThemeMotion = () => {
     initTiltCards();
     initSmoothScroll();
+    initPageProgress();
 };
 
 if (typeof document !== 'undefined') {

@@ -23,11 +23,11 @@
 
         @if(($pageSettings['show_category_filter'] ?? true) && collect($categories ?? [])->isNotEmpty())
             <div class="mb-8 flex flex-wrap gap-2">
-                <a href="{{ route('public.faqs.index', array_filter(['search' => $search ?? null])) }}" class="btn btn-sm {{ $faqSelected === '' ? 'btn-primary' : 'btn-ghost' }}">Semua</a>
+                <a href="{{ route('public.faqs.index', array_filter(['search' => $search ?? null])) }}" class="btn btn-sm {{ $faqSelected === '' ? 'btn-primary' : 'btn-ghost' }}" @if($faqSelected === '') aria-current="page" data-category-pill @endif>Semua</a>
                 @foreach($categories as $faqCategory)
                     @php($faqCategoryName = is_string($faqCategory) ? $faqCategory : data_get($faqCategory, 'name'))
                     <a href="{{ route('public.faqs.index', array_filter(['category' => $faqCategoryName, 'search' => $search ?? null])) }}"
-                       class="btn btn-sm {{ $faqSelected === $faqCategoryName ? 'btn-primary' : 'btn-ghost' }}">{{ $faqCategoryName }}</a>
+                       class="btn btn-sm {{ $faqSelected === $faqCategoryName ? 'btn-primary' : 'btn-ghost' }}" @if($faqSelected === $faqCategoryName) aria-current="page" data-category-pill @endif>{{ $faqCategoryName }}</a>
                 @endforeach
             </div>
         @endif

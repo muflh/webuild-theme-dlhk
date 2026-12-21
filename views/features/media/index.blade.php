@@ -25,11 +25,11 @@
     <div class="container-page py-10">
         @if(($pageSettings['show_category_filter'] ?? true) && $mediaCategories->isNotEmpty())
             <nav aria-label="Filter kategori media" class="mb-8 flex flex-wrap gap-2">
-                <a href="{{ route('public.media.index') }}" class="btn btn-sm min-h-10 {{ empty($currentCategory) ? 'btn-secondary' : 'btn-ghost' }}" @if(empty($currentCategory)) aria-current="page" @endif>Semua</a>
+                <a href="{{ route('public.media.index') }}" class="btn btn-sm min-h-10 {{ empty($currentCategory) ? 'btn-secondary' : 'btn-ghost' }}" @if(empty($currentCategory)) aria-current="page" data-category-pill @endif>Semua</a>
                 @foreach($mediaCategories as $mediaCategory)
                     <a href="{{ route('public.media.category', data_get($mediaCategory, 'slug') ?? data_get($mediaCategory, 'id')) }}"
                        class="btn btn-sm min-h-10 {{ data_get($currentCategory ?? null, 'id') == data_get($mediaCategory, 'id') ? 'btn-secondary' : 'btn-ghost' }}"
-                       @if(data_get($currentCategory ?? null, 'id') == data_get($mediaCategory, 'id')) aria-current="page" @endif>{{ data_get($mediaCategory, 'name') }}</a>
+                       @if(data_get($currentCategory ?? null, 'id') == data_get($mediaCategory, 'id')) aria-current="page" data-category-pill @endif>{{ data_get($mediaCategory, 'name') }}</a>
                 @endforeach
             </nav>
         @endif

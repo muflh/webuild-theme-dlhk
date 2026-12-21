@@ -26,6 +26,18 @@
     $galleryLink = fn ($m) => data_get($m, 'embed_url') ?? data_get($m, 'external_url') ?? data_get($m, 'media_url') ?? data_get($m, 'file_url') ?? data_get($m, 'image_url') ?? '#';
     $galleryNarrow = (int) data_get($col ?? [], 'col_span', 12) < 8;
     $galleryReverse = in_array($config['layout_direction'] ?? 'left', ['right', 'rtl', 'right_to_left'], true);
+    $galleryCount = $galleryItems->count();
+    $galleryFeatureFirst = $galleryCount === 3 || $galleryCount >= 5;
+    $gallerySmallCount = max(0, $galleryCount - 1);
+    $galleryMdRemainder = 0;
+    if ($galleryFeatureFirst) {
+        if ($gallerySmallCount === 3) {
+            $galleryMdRemainder = 1;
+        } elseif ($gallerySmallCount > 4) {
+            $galleryMdRemainder = ($gallerySmallCount - 4) % 4;
+        }
+    }
+    $galleryMobileRemainder = $galleryFeatureFirst ? $gallerySmallCount % 2 : 0;
 @endphp
 <section class="section" data-section-type="media_gallery" id="galeri">
     <div class="container-page" data-filter-group>
@@ -37,10 +49,11 @@
         ])
 
         @if($galleryShowTabs)
-            <div class="mb-6 flex flex-wrap gap-2">
-                <button type="button" data-filter="all" aria-pressed="true" class="btn btn-sm btn-ghost aria-pressed:bg-primary aria-pressed:text-on-primary">Semua</button>
+            <div class="filter-tabs relative mb-6 flex flex-wrap gap-2">
+                <span class="filter-indicator" data-filter-indicator aria-hidden="true"></span>
+                <button type="button" data-filter="all" aria-pressed="true" class="btn btn-sm btn-ghost relative z-10 aria-pressed:bg-transparent aria-pressed:text-on-primary aria-pressed:hover:bg-transparent">Semua</button>
                 @foreach($galleryCategories as $galleryCategory)
-                    <button type="button" data-filter="{{ data_get($galleryCategory, 'id') }}" aria-pressed="false" class="btn btn-sm btn-ghost aria-pressed:bg-primary aria-pressed:text-on-primary">{{ data_get($galleryCategory, 'name') }}</button>
+                    <button type="button" data-filter="{{ data_get($galleryCategory, 'id') }}" aria-pressed="false" class="btn btn-sm btn-ghost relative z-10 aria-pressed:bg-transparent aria-pressed:text-on-primary aria-pressed:hover:bg-transparent">{{ data_get($galleryCategory, 'name') }}</button>
                 @endforeach
             </div>
         @endif
@@ -62,8 +75,31 @@
         @else
             <div class="grid auto-rows-44 grid-cols-2 gap-3 sm:gap-4 {{ $galleryNarrow ? '' : 'md:grid-cols-4' }}">
                 @foreach($galleryItems as $mediaItem)
+                    @php
+                        $gallerySpanClass = '';
+                        if ($galleryCount === 1) {
+                            $gallerySpanClass = 'col-span-2 md:col-span-4';
+                        } elseif ($galleryCount === 2) {
+                            $gallerySpanClass = 'md:col-span-2';
+                        } elseif ($galleryFeatureFirst && $loop->first) {
+                            $gallerySpanClass = 'col-span-2 row-span-2';
+                        } elseif ($galleryFeatureFirst) {
+                            $galleryIsLast = $loop->last;
+                            $galleryIsSecondLast = $loop->remaining === 1;
+                            if ($galleryMdRemainder === 1 && $galleryIsLast) {
+                                $gallerySpanClass = 'md:col-span-4';
+                            } elseif ($galleryMdRemainder === 2 && ($galleryIsLast || $galleryIsSecondLast)) {
+                                $gallerySpanClass = 'md:col-span-2';
+                            } elseif ($galleryMdRemainder === 3 && $galleryIsLast) {
+                                $gallerySpanClass = 'md:col-span-2';
+                            }
+                            if ($galleryMobileRemainder === 1 && $galleryIsLast) {
+                                $gallerySpanClass .= ' col-span-2';
+                            }
+                        }
+                    @endphp
                     <a href="{{ $galleryLink($mediaItem) }}" target="_blank" rel="noopener" data-filter-item="{{ data_get($mediaItem, 'category.id', data_get($mediaItem, 'category_id')) }}"
-                       class="group relative overflow-hidden rounded-xl bg-slate-100 {{ $loop->first ? 'col-span-2 row-span-2' : '' }}">
+                       class="group relative overflow-hidden rounded-xl bg-slate-100 {{ $gallerySpanClass }}">
                         @if($galleryThumb($mediaItem))
                             <img src="{{ $galleryThumb($mediaItem) }}" alt="{{ data_get($mediaItem, 'title') }}" class="size-full object-cover transition duration-300 group-hover:scale-105" loading="lazy">
                         @else

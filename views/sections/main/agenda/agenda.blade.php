@@ -52,6 +52,7 @@
                 'title' => $agendaTitle,
                 'subtitle' => $config['subtitle'] ?? 'Jadwal kegiatan dan acara resmi instansi.',
                 'headingBadge' => $config['badge'] ?? $agendaLabel,
+                'headingBadgeInline' => true,
                 'headingActionText' => $config['button_text'] ?? 'Semua agenda',
                 'headingActionUrl' => $config['button_url'] ?? route('public.agenda.index'),
             ])
